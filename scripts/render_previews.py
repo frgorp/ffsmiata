@@ -307,178 +307,160 @@ def render_curves_svg(constants):
     return "\n".join(out) + "\n"
 
 
-def render_3d_surfaces_svg(constants, thermal_stops):
-    width, height = 1080, 560
+def render_single_3d_svg(
+    title,
+    subtitle,
+    x_bins,
+    y_bins,
+    grid,
+    zmin,
+    zmax,
+    z_ticks,
+    z_unit,
+    stops,
+    flip_y=False,
+    z_fmt="{:g}",
+):
+    """Render a full-size single 3D surface SVG (920x610) with painter's algorithm."""
+    width, height = 920, 610
     font = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
     sans = "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
 
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
         f'  <rect x="0" y="0" width="{width}" height="{height}" rx="12" fill="#0f141d" stroke="#263143" stroke-width="1.5"/>',
-        f'  <text x="28" y="34" fill="#f1f5f9" font-family="{sans}" font-size="18" font-weight="700">3D Surface Map Previews (VE &amp; Ignition)</text>',
-        f'  <text x="28" y="54" fill="#94a3b8" font-family="{sans}" font-size="12">1990 Miata 1.6L NA6 SpeedyEFI (speeduino 202501) — Smooth, cliff-free fuel &amp; 91-octane spark surfaces</text>',
+        f'  <text x="30" y="34" fill="#f1f5f9" font-family="{sans}" font-size="18" font-weight="700">{title}</text>',
+        f'  <text x="30" y="54" fill="#94a3b8" font-family="{sans}" font-size="12">{subtitle}</text>',
+        f'  <rect x="24" y="70" width="{width - 48}" height="{height - 94}" rx="8" fill="#151c28" stroke="#253042" stroke-width="1"/>',
     ]
 
-    def draw_3d_panel(
-        px, py, pw, ph,
-        title, subtitle,
-        x_bins, y_bins, grid,
-        zmin, zmax, z_ticks, z_unit,
-        stops, flip_y=False
-    ):
-        """
-        Draws a 3D wireframe + shaded surface plot inside [px, py, pw, ph].
-        Normalized box coordinates: u in [0,1] (RPM), v in [0,1] (MAP), w in [0,1] (Z).
-        If flip_y=False: (u=0,v=0) is frontmost -> good when high v (high kPa) is tall (VE).
-        If flip_y=True:  (u=0,v=1) is frontmost -> good when low v (low kPa) is tall (Ignition).
-        """
-        out.append(f'  <rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="8" fill="#151c28" stroke="#253042" stroke-width="1"/>')
-        out.append(f'  <text x="{px + 16}" y="{py + 24}" fill="#f1f5f9" font-family="{sans}" font-size="14" font-weight="700">{title}</text>')
-        out.append(f'  <text x="{px + 16}" y="{py + 42}" fill="#94a3b8" font-family="{sans}" font-size="11">{subtitle}</text>')
+    cx = width * 0.49
+    cy = 524.0
+    scale_a = 290.0
+    scale_b = 290.0
+    scale_z = 195.0
+    ang_a = math.radians(22)
+    ang_b = math.radians(22)
 
-        # Isometric-like orthographic projection centered in panel
-        # Camera looks from (-a, -b, +elev) toward origin; front corner is (a=0, b=0)
-        # Map (u, v) -> display axes (a, b) where a goes front->back-right, b goes front->back-left
-        cx = px + pw * 0.52
-        cy = py + ph * 0.88
-        scale_a = pw * 0.34
-        scale_b = pw * 0.34
-        scale_z = ph * 0.36
-        ang_a = math.radians(26)
-        ang_b = math.radians(26)
+    def to_ab(u, v):
+        a = u
+        b = (1.0 - v) if flip_y else v
+        return a, b
 
-        def to_ab(u, v):
-            a = u
-            b = (1.0 - v) if flip_y else v
-            return a, b
+    def proj(u, v, w):
+        a, b = to_ab(u, v)
+        sx = cx + (a * math.cos(ang_a) - b * math.cos(ang_b)) * scale_a
+        sy = cy - (a * math.sin(ang_a) + b * math.sin(ang_b)) * scale_b - w * scale_z
+        depth = a + b
+        return sx, sy, depth
 
-        def proj(u, v, w):
-            a, b = to_ab(u, v)
-            # a goes right-up, b goes left-up, w goes straight up
-            sx = cx + (a * math.cos(ang_a) - b * math.cos(ang_b)) * scale_a
-            sy = cy - (a * math.sin(ang_a) + b * math.sin(ang_b)) * scale_b - w * scale_z
-            depth = a + b  # larger depth = further back
-            return sx, sy, depth
+    rows = len(y_bins)
+    cols = len(x_bins)
 
-        rows = len(y_bins)
-        cols = len(x_bins)
+    def line3d(p1, p2, stroke="#293548", sw=1.0, dash=None):
+        x1, y1, _ = proj(*p1)
+        x2, y2, _ = proj(*p2)
+        d = f' stroke-dasharray="{dash}"' if dash else ""
+        out.append(f'  <line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{stroke}" stroke-width="{sw}"{d}/>')
 
-        # Draw floor box and back walls (back walls are a=1 and b=1)
-        def line3d(p1, p2, stroke="#293548", sw=1.0, dash=None):
-            x1, y1, _ = proj(*p1)
-            x2, y2, _ = proj(*p2)
-            d = f' stroke-dasharray="{dash}"' if dash else ""
-            out.append(f'  <line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{stroke}" stroke-width="{sw}"{d}/>')
+    v_back = 0.0 if flip_y else 1.0
+    v_front = 1.0 - v_back
 
-        # Back corner is a=1, b=1 -> u=1, v=(0 if flip_y else 1)
-        v_back = 0.0 if flip_y else 1.0
-        v_front = 1.0 - v_back
+    # Floor polygon
+    fl_pts = [proj(0, v_front, 0), proj(1, v_front, 0), proj(1, v_back, 0), proj(0, v_back, 0)]
+    fl_str = " ".join(f"{p[0]:.1f},{p[1]:.1f}" for p in fl_pts)
+    out.append(f'  <polygon points="{fl_str}" fill="#101622" stroke="#334155" stroke-width="1.2"/>')
 
-        # Floor polygon
-        fl_pts = [proj(0, v_front, 0), proj(1, v_front, 0), proj(1, v_back, 0), proj(0, v_back, 0)]
-        fl_str = " ".join(f"{p[0]:.1f},{p[1]:.1f}" for p in fl_pts)
-        out.append(f'  <polygon points="{fl_str}" fill="#101622" stroke="#334155" stroke-width="1"/>')
+    # Floor grid
+    for i in range(1, 5):
+        t = i / 5.0
+        line3d((t, v_front, 0), (t, v_back, 0), "#1e293b", 0.9)
+        line3d((0, t, 0), (1, t, 0), "#1e293b", 0.9)
 
-        # Subtle floor grid
-        for i in range(1, 5):
-            t = i / 5.0
-            line3d((t, v_front, 0), (t, v_back, 0), "#1e293b", 0.8)
-            line3d((0, t, 0), (1, t, 0), "#1e293b", 0.8)
+    # Back wall Z gridlines & labels
+    for zt in z_ticks:
+        w = (zt - zmin) / (zmax - zmin)
+        line3d((0, v_back, w), (1, v_back, w), "#273449", 1.0, "4,4")
+        line3d((1, v_back, w), (1, v_front, w), "#273449", 1.0, "4,4")
+        lx, ly, _ = proj(0, v_back, w)
+        out.append(f'  <text x="{lx - 10:.1f}" y="{ly + 4:.1f}" text-anchor="end" fill="#cbd5e1" font-family="{font}" font-size="11">{z_fmt.format(zt)}{z_unit}</text>')
 
-        # Back wall horizontal Z-gridlines & vertical edges
-        for zt in z_ticks:
-            w = (zt - zmin) / (zmax - zmin)
-            line3d((0, v_back, w), (1, v_back, w), "#273449", 0.9, "3,3")
-            line3d((1, v_back, w), (1, v_front, w), "#273449", 0.9, "3,3")
-            # Z tick label on left back pillar (u=0, v=v_back)
-            lx, ly, _ = proj(0, v_back, w)
-            out.append(f'  <text x="{lx - 8:.1f}" y="{ly + 3.5:.1f}" text-anchor="end" fill="#94a3b8" font-family="{font}" font-size="10">{zt:g}{z_unit}</text>')
+    # Vertical back pillars
+    line3d((0, v_back, 0), (0, v_back, 1), "#475569", 1.2)
+    line3d((1, v_back, 0), (1, v_back, 1), "#334155", 1.0)
+    line3d((1, v_front, 0), (1, v_front, 1), "#334155", 1.0)
 
-        # Vertical back pillars
-        line3d((0, v_back, 0), (0, v_back, 1), "#3b4b64", 1.1)
-        line3d((1, v_back, 0), (1, v_back, 1), "#334155", 1.0)
-        line3d((1, v_front, 0), (1, v_front, 1), "#334155", 1.0)
+    # Surface quads sorted back-to-front
+    quads = []
+    for r in range(rows - 1):
+        for c in range(cols - 1):
+            corners = [
+                (c / (cols - 1), r / (rows - 1), grid[r][c]),
+                ((c + 1) / (cols - 1), r / (rows - 1), grid[r][c + 1]),
+                ((c + 1) / (cols - 1), (r + 1) / (rows - 1), grid[r + 1][c + 1]),
+                (c / (cols - 1), (r + 1) / (rows - 1), grid[r + 1][c]),
+            ]
+            pts2d, depths, vals = [], [], []
+            for u, v, val in corners:
+                w = (val - zmin) / (zmax - zmin)
+                sx, sy, dp = proj(u, v, w)
+                pts2d.append((sx, sy))
+                depths.append(dp)
+                vals.append(val)
 
-        # Build surface quads and sort back-to-front (descending depth)
-        quads = []
-        for r in range(rows - 1):
-            for c in range(cols - 1):
-                corners = [
-                    (c / (cols - 1), r / (rows - 1), grid[r][c]),
-                    ((c + 1) / (cols - 1), r / (rows - 1), grid[r][c + 1]),
-                    ((c + 1) / (cols - 1), (r + 1) / (rows - 1), grid[r + 1][c + 1]),
-                    (c / (cols - 1), (r + 1) / (rows - 1), grid[r + 1][c]),
-                ]
-                pts2d = []
-                depths = []
-                vals = []
-                for u, v, val in corners:
-                    w = (val - zmin) / (zmax - zmin)
-                    sx, sy, dp = proj(u, v, w)
-                    pts2d.append((sx, sy))
-                    depths.append(dp)
-                    vals.append(val)
+            avg_val = sum(vals) / 4.0
+            avg_depth = sum(depths) / 4.0
 
-                avg_val = sum(vals) / 4.0
-                avg_depth = sum(depths) / 4.0
+            dz_u = (vals[1] + vals[2] - vals[0] - vals[3]) / (2.0 * (zmax - zmin))
+            dz_v = (vals[2] + vals[3] - vals[0] - vals[1]) / (2.0 * (zmax - zmin))
+            shade = max(0.84, min(1.12, 1.0 + 0.14 * dz_v - 0.10 * dz_u))
 
-                # Subtle directional shading from local slope
-                dz_u = (vals[1] + vals[2] - vals[0] - vals[3]) / (2.0 * (zmax - zmin))
-                dz_v = (vals[2] + vals[3] - vals[0] - vals[1]) / (2.0 * (zmax - zmin))
-                shade = max(0.84, min(1.12, 1.0 + 0.14 * dz_v - 0.10 * dz_u))
+            t = (avg_val - zmin) / (zmax - zmin)
+            cr, cg, cb = interp_color(stops, t)
+            cr = min(255, max(0, int(round(cr * shade))))
+            cg = min(255, max(0, int(round(cg * shade))))
+            cb = min(255, max(0, int(round(cb * shade))))
+            quads.append((avg_depth, pts2d, rgb_hex(cr, cg, cb)))
 
-                t = (avg_val - zmin) / (zmax - zmin)
-                cr, cg, cb = interp_color(stops, t)
-                cr = min(255, max(0, int(round(cr * shade))))
-                cg = min(255, max(0, int(round(cg * shade))))
-                cb = min(255, max(0, int(round(cb * shade))))
-                quads.append((avg_depth, pts2d, rgb_hex(cr, cg, cb)))
+    quads.sort(key=lambda q: q[0], reverse=True)
+    for _, pts2d, fill in quads:
+        pstr = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts2d)
+        out.append(f'  <polygon points="{pstr}" fill="{fill}" fill-opacity="0.94" stroke="#0f141d" stroke-width="0.8" stroke-linejoin="round"/>')
 
-        quads.sort(key=lambda q: q[0], reverse=True)
-        for _, pts2d, fill in quads:
-            pstr = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts2d)
-            out.append(f'  <polygon points="{pstr}" fill="{fill}" fill-opacity="0.93" stroke="#0f141d" stroke-width="0.7" stroke-linejoin="round"/>')
+    # Front-right axis ticks (RPM)
+    for c_idx in [0, 3, 6, 9, 12, 15]:
+        u = c_idx / (cols - 1)
+        tx, ty, _ = proj(u, v_front, 0)
+        out.append(f'  <text x="{tx + 8:.1f}" y="{ty + 17:.1f}" text-anchor="start" fill="#cbd5e1" font-family="{font}" font-size="11">{int(round(x_bins[c_idx]))}</text>')
+    mx, my, _ = proj(0.5, v_front, 0)
+    out.append(f'  <text x="{mx + 34:.1f}" y="{my + 39:.1f}" text-anchor="middle" fill="#94a3b8" font-family="{sans}" font-size="12.5" font-weight="600">Engine Speed (RPM) →</text>')
 
-        # Front-right axis ticks (RPM along u=0..1 at v=v_front)
-        for c_idx in [0, 4, 8, 12, 15]:
-            u = c_idx / (cols - 1)
-            tx, ty, _ = proj(u, v_front, 0)
-            out.append(f'  <text x="{tx + 5:.1f}" y="{ty + 15:.1f}" text-anchor="start" fill="#cbd5e1" font-family="{font}" font-size="9.5">{int(round(x_bins[c_idx]))}</text>')
-        mx, my, _ = proj(0.5, v_front, 0)
-        out.append(f'  <text x="{mx + 22:.1f}" y="{my + 33:.1f}" text-anchor="middle" fill="#94a3b8" font-family="{sans}" font-size="11" font-weight="600">RPM →</text>')
+    # Front-left axis ticks (MAP kPa)
+    for r_idx in [0, 3, 6, 9, 12, 15]:
+        v = r_idx / (rows - 1)
+        tx, ty, _ = proj(0, v, 0)
+        out.append(f'  <text x="{tx - 8:.1f}" y="{ty + 16:.1f}" text-anchor="end" fill="#cbd5e1" font-family="{font}" font-size="11">{int(round(y_bins[r_idx]))}</text>')
+    mx2, my2, _ = proj(0, 0.5, 0)
+    map_dir = "← Manifold Pressure (kPa)" if not flip_y else "Manifold Pressure (kPa) →"
+    out.append(f'  <text x="{mx2 - 38:.1f}" y="{my2 + 39:.1f}" text-anchor="middle" fill="#94a3b8" font-family="{sans}" font-size="12.5" font-weight="600">{map_dir}</text>')
 
-        # Front-left axis ticks (MAP kPa along v=0..1 at u=0)
-        for r_idx in [0, 4, 8, 12, 15]:
-            v = r_idx / (rows - 1)
-            tx, ty, _ = proj(0, v, 0)
-            out.append(f'  <text x="{tx - 6:.1f}" y="{ty + 14:.1f}" text-anchor="end" fill="#cbd5e1" font-family="{font}" font-size="9.5">{int(round(y_bins[r_idx]))}</text>')
-        mx2, my2, _ = proj(0, 0.5, 0)
-        map_dir = "← MAP (kPa)" if not flip_y else "MAP (kPa) →"
-        out.append(f'  <text x="{mx2 - 26:.1f}" y="{my2 + 33:.1f}" text-anchor="middle" fill="#94a3b8" font-family="{sans}" font-size="11" font-weight="600">{map_dir}</text>')
-
-    draw_3d_panel(
-        24, 72, 506, 464,
-        "3D VE Fuel Table (%)",
-        "incorporateAFR = Yes  |  34% overrun → 98% WOT peak torque",
-        get_1d(constants, "rpmBins"),
-        get_1d(constants, "fuelLoadBins"),
-        get_2d(constants, "veTable"),
-        30, 105, [40, 60, 80, 100], "%",
-        thermal_stops,
-        flip_y=False,
-    )
-
-    draw_3d_panel(
-        550, 72, 506, 464,
-        "3D Ignition Advance Table (° BTDC)",
-        "91 Octane NA 1.6L  |  10°–26° WOT  |  36° light cruise plateau",
-        get_1d(constants, "rpmBins2"),
-        get_1d(constants, "mapBins1"),
-        get_2d(constants, "advTable1"),
-        8, 38, [10, 20, 30, 36], "°",
-        thermal_stops,
-        flip_y=True,
-    )
+    # Colorbar on the right inside panel
+    bar_x = width - 92
+    bar_y = 110
+    bar_w = 16
+    bar_h = 330
+    steps = 48
+    step_h = bar_h / steps
+    for i in range(steps):
+        t = 1.0 - (i / (steps - 1))
+        cr, cg, cb = interp_color(stops, t)
+        by = bar_y + i * step_h
+        out.append(f'  <rect x="{bar_x}" y="{by:.2f}" width="{bar_w}" height="{step_h + 0.8:.2f}" fill="{rgb_hex(cr, cg, cb)}"/>')
+    out.append(f'  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="3" fill="none" stroke="#334155" stroke-width="1"/>')
+    for frac in [1.0, 0.75, 0.5, 0.25, 0.0]:
+        val = zmin + frac * (zmax - zmin)
+        ty = bar_y + (1.0 - frac) * bar_h + 4
+        out.append(f'  <text x="{bar_x + bar_w + 8}" y="{ty:.1f}" fill="#cbd5e1" font-family="{font}" font-size="10.5">{z_fmt.format(val)}{z_unit}</text>')
 
     out.append("</svg>")
     return "\n".join(out) + "\n"
@@ -536,7 +518,7 @@ def main():
 
     afr_svg = render_heatmap_svg(
         title="Target AFR Table",
-        subtitle="14.2 Idle  |  14.7–15.0 Light Cruise  |  12.6–12.8 WOT (91 Octane NA Safety Margin)",
+        subtitle="14.2 Idle  |  14.7 Flat Cruise (Stoich)  |  12.6–12.8 WOT (91 Octane NA Safety Margin)",
         x_bins=get_1d(c, "rpmBinsAFR"),
         y_bins=get_1d(c, "loadBinsAFR"),
         grid=get_2d(c, "afrTable"),
@@ -544,15 +526,60 @@ def main():
         fmt="{:.1f}",
         unit="",
         vmin=12.6,
-        vmax=15.0,
+        vmax=14.7,
     )
     (DOCS_DIR / "afr_table.svg").write_text(afr_svg, encoding="utf-8")
 
     curves_svg = render_curves_svg(c)
     (DOCS_DIR / "curves_overview.svg").write_text(curves_svg, encoding="utf-8")
 
-    surfaces_3d_svg = render_3d_surfaces_svg(c, thermal_stops)
-    (DOCS_DIR / "maps_3d.svg").write_text(surfaces_3d_svg, encoding="utf-8")
+    ve_3d = render_single_3d_svg(
+        title="3D VE Fuel Table (%)",
+        subtitle="incorporateAFR = Yes  |  Req_Fuel = 12.7 ms  |  34% overrun → 98% WOT peak torque",
+        x_bins=get_1d(c, "rpmBins"),
+        y_bins=get_1d(c, "fuelLoadBins"),
+        grid=get_2d(c, "veTable"),
+        zmin=30,
+        zmax=102,
+        z_ticks=[40, 60, 80, 100],
+        z_unit="%",
+        stops=thermal_stops,
+        flip_y=False,
+        z_fmt="{:.0f}",
+    )
+    (DOCS_DIR / "ve_table_3d.svg").write_text(ve_3d, encoding="utf-8")
+
+    ign_3d = render_single_3d_svg(
+        title="3D Ignition Advance Table (° BTDC)",
+        subtitle="91 Octane NA 1.6L  |  12° Idle  |  10°–26° WOT  |  36° Light Cruise Plateau",
+        x_bins=get_1d(c, "rpmBins2"),
+        y_bins=get_1d(c, "mapBins1"),
+        grid=get_2d(c, "advTable1"),
+        zmin=8,
+        zmax=38,
+        z_ticks=[10, 20, 30, 36],
+        z_unit="°",
+        stops=thermal_stops,
+        flip_y=True,
+        z_fmt="{:.0f}",
+    )
+    (DOCS_DIR / "ignition_table_3d.svg").write_text(ign_3d, encoding="utf-8")
+
+    afr_3d = render_single_3d_svg(
+        title="3D Target AFR Table",
+        subtitle="14.2 Idle  |  14.7 Flat Cruise (Stoich)  |  12.6–12.8 WOT (91 Octane NA Safety Margin)",
+        x_bins=get_1d(c, "rpmBinsAFR"),
+        y_bins=get_1d(c, "loadBinsAFR"),
+        grid=get_2d(c, "afrTable"),
+        zmin=12.4,
+        zmax=14.8,
+        z_ticks=[12.6, 13.2, 13.8, 14.2, 14.7],
+        z_unit="",
+        stops=afr_stops,
+        flip_y=True,
+        z_fmt="{:.1f}",
+    )
+    (DOCS_DIR / "afr_table_3d.svg").write_text(afr_3d, encoding="utf-8")
 
     print("Generated SVGs in", DOCS_DIR)
 

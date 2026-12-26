@@ -29,17 +29,20 @@ A cleaned-up, drivable starter tune (`.msq`) for a **1990 Mazda Miata (NA6, 1.6L
 
 ## Table & Curve Previews
 
-### 3D Surface Maps (VE & Ignition)
-![3D Surface Map Previews](docs/maps_3d.svg)
-
 ### VE Fuel Table (%)
 ![VE Fuel Table](docs/ve_table.svg)
+
+![3D VE Fuel Table](docs/ve_table_3d.svg)
 
 ### Ignition Advance Table (° BTDC — 91 Octane)
 ![Ignition Advance Table](docs/ignition_table.svg)
 
+![3D Ignition Advance Table](docs/ignition_table_3d.svg)
+
 ### Target AFR Table
 ![Target AFR Table](docs/afr_table.svg)
+
+![3D Target AFR Table](docs/afr_table_3d.svg)
 
 ### Idle, Enrichment & Spark Correction Curves
 ![Idle, Enrichment & Spark Correction Curves](docs/curves_overview.svg)
@@ -52,7 +55,7 @@ The official `speeduino/Tunes` NA6 starter map is only rough enough to get the e
 
 1. **Clean 16×16 Axes, Smooth VE & AFR Tables (`incorporateAFR = Yes`):**
    - Replaced duplicate RPM bins (`6600/6600`), lean overrun holes (`14%`), and WOT spikes (`155%`) with monotonic `600–7400 RPM` × `20–102 kPa` axes and a smooth NA 1.6L VE curve biased slightly rich/safe (~3–5%).
-   - Target AFR: **14.2** at idle (smooth, stable idle), **14.7–15.0** at light cruise, ramping smoothly to **12.6–12.8** at WOT.
+   - Target AFR: **14.2** at idle (smooth, stable idle), **14.7** flat across light cruise, ramping smoothly to **12.6–12.8** at WOT.
 2. **Conservative 91-Octane Ignition Map (`advTable1`):**
    - Fixed overly aggressive low-RPM WOT advance (`22°` @ 1000–2000 RPM) and flat `28°` top end. Now **12°** base idle, **31–36°** light cruise, and **10–17°** low-RPM WOT rising to **25–26°** peak above 4000 RPM, plus hot-IAT spark retard (`1–5°` above 50°C).
 3. **Fixed TPS Acceleration Enrichment:**
