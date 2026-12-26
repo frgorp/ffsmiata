@@ -490,7 +490,7 @@ def main():
 
     ve_svg = render_heatmap_svg(
         title="VE Fuel Table (%)",
-        subtitle="incorporateAFR = Yes  |  multiplyMAP = Fixed  |  20–200 kPa (Stock 212cc + FFS 5th Injector)",
+        subtitle="Flow Force 380cc EV14 + DW200  |  Req_Fuel = 7.1 ms  |  injOpen = 1.1 ms  |  20–200 kPa",
         x_bins=get_1d(c, "rpmBins"),
         y_bins=get_1d(c, "fuelLoadBins"),
         grid=get_2d(c, "veTable"),
@@ -498,13 +498,13 @@ def main():
         fmt="{:.0f}",
         unit="%",
         vmin=32,
-        vmax=100,
+        vmax=105,
     )
     (DOCS_DIR / "ve_table.svg").write_text(ve_svg, encoding="utf-8")
 
     ign_svg = render_heatmap_svg(
         title="Ignition Advance Table (° BTDC — Boosted 91 Octane)",
-        subtitle="FFS Timing Card DISABLED  |  20–200 kPa (~1.1°/psi boost retard)  |  +IAT Retard up to -8°",
+        subtitle="FFS Piggybacks Removed  |  20–200 kPa (~1.1°/psi boost retard)  |  +IAT Retard up to -8°",
         x_bins=get_1d(c, "rpmBins2"),
         y_bins=get_1d(c, "mapBins1"),
         grid=get_2d(c, "advTable1"),
@@ -535,12 +535,12 @@ def main():
 
     ve_3d = render_single_3d_svg(
         title="3D VE Fuel Table (%)",
-        subtitle="20–200 kPa  |  incorporateAFR = Yes  |  Boost rows tapered for multiplyMAP + FFS 5th injector",
+        subtitle="Flow Force 380cc EV14 + DW200 (Req_Fuel = 7.1 ms)  |  20–200 kPa  |  34% overrun → 104% boost peak",
         x_bins=get_1d(c, "rpmBins"),
         y_bins=get_1d(c, "fuelLoadBins"),
         grid=get_2d(c, "veTable"),
         zmin=30,
-        zmax=102,
+        zmax=108,
         z_ticks=[40, 60, 80, 100],
         z_unit="%",
         stops=thermal_stops,
@@ -551,7 +551,7 @@ def main():
 
     ign_3d = render_single_3d_svg(
         title="3D Ignition Advance Table (° BTDC — Boosted 91 Octane)",
-        subtitle="FFS Timing Card DISABLED  |  36° Cruise  |  ~16° @ 9 psi (162 kPa)  |  ~11° @ 14.5 psi (200 kPa)",
+        subtitle="FFS Piggybacks Removed  |  36° Cruise  |  ~16° @ 9 psi (162 kPa)  |  ~11° @ 14.5 psi (200 kPa)",
         x_bins=get_1d(c, "rpmBins2"),
         y_bins=get_1d(c, "mapBins1"),
         grid=get_2d(c, "advTable1"),
@@ -567,7 +567,7 @@ def main():
 
     afr_3d = render_single_3d_svg(
         title="3D Target AFR Table (Boosted 91 Octane)",
-        subtitle="14.2 Idle  |  14.7 Flat Cruise  |  11.5–11.8 Boost Target (EGO Off >86 kPa)",
+        subtitle="14.2 Idle  |  14.7 Flat Cruise  |  11.5–11.8 Boost Target (EGO Active 26–96 kPa)",
         x_bins=get_1d(c, "rpmBinsAFR"),
         y_bins=get_1d(c, "loadBinsAFR"),
         grid=get_2d(c, "afrTable"),
