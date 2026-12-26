@@ -490,7 +490,7 @@ def main():
 
     ve_svg = render_heatmap_svg(
         title="VE Fuel Table (%)",
-        subtitle="incorporateAFR = Yes  |  Req_Fuel = 12.7 ms  |  injOpen = 1.1 ms  |  Stock ~212 cc/min B6ZE Injectors + CAI",
+        subtitle="incorporateAFR = Yes  |  multiplyMAP = Fixed  |  20–200 kPa (Stock 212cc + FFS 5th Injector)",
         x_bins=get_1d(c, "rpmBins"),
         y_bins=get_1d(c, "fuelLoadBins"),
         grid=get_2d(c, "veTable"),
@@ -503,29 +503,29 @@ def main():
     (DOCS_DIR / "ve_table.svg").write_text(ve_svg, encoding="utf-8")
 
     ign_svg = render_heatmap_svg(
-        title="Ignition Advance Table (° BTDC)",
-        subtitle="91 Octane NA 1.6L  |  Stock Coils (Going Low, 3.3 ms run / 4.5 ms crank)  |  Base 12° Idle + Idle Advance",
+        title="Ignition Advance Table (° BTDC — Boosted 91 Octane)",
+        subtitle="FFS Timing Card DISABLED  |  20–200 kPa (~1.1°/psi boost retard)  |  +IAT Retard up to -8°",
         x_bins=get_1d(c, "rpmBins2"),
         y_bins=get_1d(c, "mapBins1"),
         grid=get_2d(c, "advTable1"),
         stops=thermal_stops,
         fmt="{:.0f}",
         unit="°",
-        vmin=10,
+        vmin=7,
         vmax=36,
     )
     (DOCS_DIR / "ignition_table.svg").write_text(ign_svg, encoding="utf-8")
 
     afr_svg = render_heatmap_svg(
-        title="Target AFR Table",
-        subtitle="14.2 Idle  |  14.7 Flat Cruise (Stoich)  |  12.6–12.8 WOT (91 Octane NA Safety Margin)",
+        title="Target AFR Table (Boosted 91 Octane)",
+        subtitle="14.2 Idle  |  14.7 Flat Cruise  |  12.6 @ 102 kPa  |  11.5–11.8 in Boost (146–200 kPa)",
         x_bins=get_1d(c, "rpmBinsAFR"),
         y_bins=get_1d(c, "loadBinsAFR"),
         grid=get_2d(c, "afrTable"),
         stops=afr_stops,
         fmt="{:.1f}",
         unit="",
-        vmin=12.6,
+        vmin=11.5,
         vmax=14.7,
     )
     (DOCS_DIR / "afr_table.svg").write_text(afr_svg, encoding="utf-8")
@@ -535,7 +535,7 @@ def main():
 
     ve_3d = render_single_3d_svg(
         title="3D VE Fuel Table (%)",
-        subtitle="incorporateAFR = Yes  |  Req_Fuel = 12.7 ms  |  34% overrun → 98% WOT peak torque",
+        subtitle="20–200 kPa  |  incorporateAFR = Yes  |  Boost rows tapered for multiplyMAP + FFS 5th injector",
         x_bins=get_1d(c, "rpmBins"),
         y_bins=get_1d(c, "fuelLoadBins"),
         grid=get_2d(c, "veTable"),
@@ -550,14 +550,14 @@ def main():
     (DOCS_DIR / "ve_table_3d.svg").write_text(ve_3d, encoding="utf-8")
 
     ign_3d = render_single_3d_svg(
-        title="3D Ignition Advance Table (° BTDC)",
-        subtitle="91 Octane NA 1.6L  |  12° Idle  |  10°–26° WOT  |  36° Light Cruise Plateau",
+        title="3D Ignition Advance Table (° BTDC — Boosted 91 Octane)",
+        subtitle="FFS Timing Card DISABLED  |  36° Cruise  |  ~16° @ 9 psi (162 kPa)  |  ~11° @ 14.5 psi (200 kPa)",
         x_bins=get_1d(c, "rpmBins2"),
         y_bins=get_1d(c, "mapBins1"),
         grid=get_2d(c, "advTable1"),
-        zmin=8,
+        zmin=6,
         zmax=38,
-        z_ticks=[10, 20, 30, 36],
+        z_ticks=[10, 18, 26, 36],
         z_unit="°",
         stops=thermal_stops,
         flip_y=True,
@@ -566,14 +566,14 @@ def main():
     (DOCS_DIR / "ignition_table_3d.svg").write_text(ign_3d, encoding="utf-8")
 
     afr_3d = render_single_3d_svg(
-        title="3D Target AFR Table",
-        subtitle="14.2 Idle  |  14.7 Flat Cruise (Stoich)  |  12.6–12.8 WOT (91 Octane NA Safety Margin)",
+        title="3D Target AFR Table (Boosted 91 Octane)",
+        subtitle="14.2 Idle  |  14.7 Flat Cruise  |  11.5–11.8 Boost Target (EGO Off >86 kPa)",
         x_bins=get_1d(c, "rpmBinsAFR"),
         y_bins=get_1d(c, "loadBinsAFR"),
         grid=get_2d(c, "afrTable"),
-        zmin=12.4,
+        zmin=11.4,
         zmax=14.8,
-        z_ticks=[12.6, 13.2, 13.8, 14.2, 14.7],
+        z_ticks=[11.5, 12.2, 13.0, 13.8, 14.7],
         z_unit="",
         stops=afr_stops,
         flip_y=True,

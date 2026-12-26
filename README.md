@@ -4,8 +4,8 @@ A cleaned-up, drivable starter tune (`.msq`) for a **1990 Mazda Miata (NA6, 1.6L
 
 > **AI Usage Notice:** The tune modifications, `speeduino.ini` validation, and documentation in this repository were generated with AI assistance (Google Antigravity / Gemini), starting from the official [`speeduino/Tunes` `Mazda/NA6 PNP base tune.msq`](https://github.com/speeduino/Tunes) and verified against the official Speeduino `202501.7` `speeduino.ini`. This is a **starting basemap**, not a final dyno-verified tune—you must verify sensor calibrations, sync base timing with a timing light, and monitor a wideband O2 sensor before putting the engine under heavy load.
 
-> [!WARNING]
-> **Current `.msq` is still N/A-only (`20–102 kPa`)!** Because the FFS timing retard card is **disabled**, do **NOT** drive into boost (`>100 kPa`) on the current `.msq` until the ignition, VE, AFR, and IAT-retard tables are rescaled for your supercharger boost level (`~180–200 kPa`). Running N/A `25–26°` WOT timing into boost on 91 octane without intercooling will cause detonation.
+> [!IMPORTANT]
+> **Boosted FFS Starting Tune (`20–200 kPa`):** This `.msq` now includes conservative 91-octane boost spark retard (`~1.1°/psi`), non-intercooled IAT spark retard (up to `-8°`), and a `200 kPa` (~14.5 psi) overboost cut. **Verify 10° BTDC base timing with a timing light** and **ease into boost gradually while watching your Spartan 3 wideband** (confirming `11.5–12.0 AFR` in boost with your FFS 5th-injector fuel card) before doing full-throttle pulls.
 
 ---
 
@@ -39,7 +39,7 @@ A cleaned-up, drivable starter tune (`.msq`) for a **1990 Mazda Miata (NA6, 1.6L
 
 ![3D VE Fuel Table](docs/ve_table_3d.svg)
 
-### Ignition Advance Table (° BTDC — 91 Octane)
+### Ignition Advance Table (° BTDC — Boosted 91 Octane)
 ![Ignition Advance Table](docs/ignition_table.svg)
 
 ![3D Ignition Advance Table](docs/ignition_table_3d.svg)
@@ -58,11 +58,13 @@ A cleaned-up, drivable starter tune (`.msq`) for a **1990 Mazda Miata (NA6, 1.6L
 
 The official `speeduino/Tunes` NA6 starter map is only rough enough to get the engine running. This tune fixes several drivability bugs and tailors it for the setup above:
 
-1. **Clean 16×16 Axes, Smooth VE & AFR Tables (`incorporateAFR = Yes`):**
-   - Replaced duplicate RPM bins (`6600/6600`), lean overrun holes (`14%`), and WOT spikes (`155%`) with monotonic `600–7400 RPM` × `20–102 kPa` axes and a smooth NA 1.6L VE curve biased slightly rich/safe (~3–5%).
-   - Target AFR: **14.2** at idle (smooth, stable idle), **14.7** flat across light cruise, ramping smoothly to **12.6–12.8** at WOT.
-2. **Conservative 91-Octane Ignition Map (`advTable1`):**
-   - Fixed overly aggressive low-RPM WOT advance (`22°` @ 1000–2000 RPM) and flat `28°` top end. Now **12°** base idle, **31–36°** light cruise, and **10–17°** low-RPM WOT rising to **25–26°** peak above 4000 RPM, plus hot-IAT spark retard (`1–5°` above 50°C).
+1. **Boost-Scaled 16×16 Axes, Smooth VE & AFR Tables (`20–200 kPa`, `incorporateAFR = Yes`):**
+   - Rescaled all three tables to `600–7400 RPM` × `20–200 kPa` (~14.5 psi ceiling), replacing the stock GitHub map's duplicate RPM bins (`6600/6600`), lean overrun holes (`14%`), and WOT spikes (`155%`).
+   - Target AFR: **14.2** at idle, **14.7** flat across light cruise, **12.6** at atmospheric WOT (`102 kPa`), ramping smoothly to **11.5–11.8** in boost (`146–200 kPa`).
+   - Boost VE rows (`116–200 kPa`) taper gently (`~94% → ~82%`) since `multiplyMAP = Fixed` already scales primary injector PW by `MAP / 100` while the FFS 5th-injector fuel card supplies additional boost fuel—biased rich/safe to dial in with the Spartan 3 wideband.
+2. **Conservative 91-Octane Boosted Ignition Map (`advTable1`) + Non-Intercooled IAT Retard:**
+   - **FFS timing card disabled**—SpeedyEFI controls 100% of spark timing: **12°** base idle, **31–36°** light cruise, **10–26°** at `102 kPa`, then pulling **~1.1° per PSI of boost** (extra conservative at 2000–3500 RPM where the MP62 makes instant torque: e.g., **10–16°** at `162 kPa / ~9 psi`, **9–14°** at `180 kPa / ~11.6 psi`, **8–11°** at `200 kPa / ~14.5 psi`).
+   - Aggressive **IAT spark retard** (`-2°` @ 50°C, `-4°` @ 60°C, `-6°` @ 75°C, `-8°` @ 90°C) for non-intercooled MP62 heatsoak protection, plus **`200 kPa` (~14.5 psi) spark-cut overboost protection**.
 3. **Fixed TPS Acceleration Enrichment:**
    - The stock map had `taeRates = 97–113%` in `PW Adder` mode (effectively doubling fuel on tip-in). Corrected to **`6–30%`** across `50–700 %/s` (`taeThresh = 45 %/s`, `aeTime = 160 ms`) for crisp VTPS response.
 4. **Stock 2-Wire PWM IACV (Thermowax Coolant Passage Blocked) + VTPS:**
