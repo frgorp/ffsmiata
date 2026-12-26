@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="680" viewBox="0 0 1040 680">
-  <rect x="0" y="0" width="1040" height="680" rx="12" fill="#0f141d" stroke="#263143" stroke-width="1.5"/>
-  <text x="28" y="34" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Idle, Enrichment &amp; Spark Correction Curves</text>
-  <text x="28" y="54" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12">1990 Miata 1.6L NA6 SpeedyEFI (speeduino 202501) — Stock 2-wire PWM IACV (thermowax bypassed), VTPS, GM IAT</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="982" viewBox="0 0 1040 982">
+  <rect x="0" y="0" width="1040" height="982" rx="12" fill="#0f141d" stroke="#263143" stroke-width="1.5"/>
+  <text x="28" y="34" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Idle, Enrichment, Boost &amp; Spark Retard Curves</text>
+  <text x="28" y="54" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12">1990 Miata 1.6L NA6 FFS Supercharged SpeedyEFI (speeduino 202501) — Flow Force 380cc + DW200 + FFS eCool 5th-Inj Card</text>
   <rect x="24" y="72" width="486" height="282" rx="8" fill="#151c28" stroke="#253042" stroke-width="1"/>
   <text x="38" y="94" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">PWM IACV Duty (160 Hz, Thermowax Bypassed)</text>
   <line x1="80" y1="312.0" x2="488" y2="312.0" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
@@ -202,4 +202,93 @@
   <text x="948.7" y="589.9" text-anchor="middle" fill="#facc15" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600">101</text>
   <circle cx="969.8" cy="601.4" r="3.6" fill="#facc15" stroke="#0f141d" stroke-width="1"/>
   <text x="969.8" y="615.4" text-anchor="middle" fill="#facc15" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600">100</text>
+  <rect x="24" y="676" width="486" height="282" rx="8" fill="#151c28" stroke="#253042" stroke-width="1"/>
+  <text x="38" y="698" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">IAT Spark Retard (Non-Intercooled MP62 Heatsoak)</text>
+  <line x1="80" y1="888.5" x2="488" y2="888.5" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="73" y="892.0" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">-8</text>
+  <line x1="80" y1="851.7" x2="488" y2="851.7" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="73" y="855.2" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">-6</text>
+  <line x1="80" y1="815.0" x2="488" y2="815.0" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="73" y="818.5" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">-4</text>
+  <line x1="80" y1="778.3" x2="488" y2="778.3" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="73" y="781.8" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">-2</text>
+  <line x1="80" y1="741.5" x2="488" y2="741.5" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="73" y="745.0" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">0</text>
+  <line x1="105.5" y1="714" x2="105.5" y2="916" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="105.5" y="931" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">20</text>
+  <line x1="156.5" y1="714" x2="156.5" y2="916" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="156.5" y="931" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">30</text>
+  <line x1="207.5" y1="714" x2="207.5" y2="916" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="207.5" y="931" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">40</text>
+  <line x1="258.5" y1="714" x2="258.5" y2="916" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="258.5" y="931" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">50</text>
+  <line x1="309.5" y1="714" x2="309.5" y2="916" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="309.5" y="931" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">60</text>
+  <line x1="360.5" y1="714" x2="360.5" y2="916" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="360.5" y="931" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">70</text>
+  <line x1="411.5" y1="714" x2="411.5" y2="916" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="411.5" y="931" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">80</text>
+  <line x1="462.5" y1="714" x2="462.5" y2="916" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="462.5" y="931" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">90</text>
+  <line x1="80" y1="741.5" x2="488" y2="741.5" stroke="#475569" stroke-width="1.2"/>
+  <rect x="80" y="714" width="408" height="202" fill="none" stroke="#334155" stroke-width="1"/>
+  <text x="284.0" y="950" text-anchor="middle" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Intake Air Temperature (°C)</text>
+  <text x="39" y="815.0" text-anchor="middle" transform="rotate(-90 39 815.0)" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Timing Pulled (°)</text>
+  <polyline fill="none" stroke="#ef4444" stroke-width="2.5" points="105.5,741.5 207.5,741.5 258.5,778.3 309.5,815.0 386.0,851.7 462.5,888.5"/>
+  <circle cx="105.5" cy="741.5" r="3.6" fill="#ef4444" stroke="#0f141d" stroke-width="1"/>
+  <text x="105.5" y="755.5" text-anchor="middle" fill="#ef4444" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600">-0</text>
+  <circle cx="207.5" cy="741.5" r="3.6" fill="#ef4444" stroke="#0f141d" stroke-width="1"/>
+  <text x="207.5" y="755.5" text-anchor="middle" fill="#ef4444" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600">-0</text>
+  <circle cx="258.5" cy="778.3" r="3.6" fill="#ef4444" stroke="#0f141d" stroke-width="1"/>
+  <text x="258.5" y="792.3" text-anchor="middle" fill="#ef4444" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600">-2</text>
+  <circle cx="309.5" cy="815.0" r="3.6" fill="#ef4444" stroke="#0f141d" stroke-width="1"/>
+  <text x="309.5" y="829.0" text-anchor="middle" fill="#ef4444" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600">-4</text>
+  <circle cx="386.0" cy="851.7" r="3.6" fill="#ef4444" stroke="#0f141d" stroke-width="1"/>
+  <text x="386.0" y="865.7" text-anchor="middle" fill="#ef4444" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600">-6</text>
+  <circle cx="462.5" cy="888.5" r="3.6" fill="#ef4444" stroke="#0f141d" stroke-width="1"/>
+  <text x="462.5" y="902.5" text-anchor="middle" fill="#ef4444" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600">-8</text>
+  <rect x="530" y="676" width="486" height="282" rx="8" fill="#151c28" stroke="#253042" stroke-width="1"/>
+  <text x="544" y="698" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">Boost Fuel Enrichment (Target AFR, 102–200 kPa)</text>
+  <line x1="586" y1="893.6" x2="994" y2="893.6" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="579" y="897.1" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">11.4</text>
+  <line x1="586" y1="848.7" x2="994" y2="848.7" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="579" y="852.2" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">11.8</text>
+  <line x1="586" y1="803.8" x2="994" y2="803.8" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="579" y="807.3" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">12.2</text>
+  <line x1="586" y1="758.9" x2="994" y2="758.9" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="579" y="762.4" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">12.6</text>
+  <line x1="586" y1="714.0" x2="994" y2="714.0" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="579" y="717.5" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">13</text>
+  <line x1="607.9" y1="714" x2="607.9" y2="916" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="607.9" y="931" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">102</text>
+  <line x1="658.9" y1="714" x2="658.9" y2="916" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="658.9" y="931" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">116</text>
+  <line x1="709.9" y1="714" x2="709.9" y2="916" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="709.9" y="931" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">130</text>
+  <line x1="768.1" y1="714" x2="768.1" y2="916" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="768.1" y="931" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">146</text>
+  <line x1="826.4" y1="714" x2="826.4" y2="916" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="826.4" y="931" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">162</text>
+  <line x1="892.0" y1="714" x2="892.0" y2="916" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="892.0" y="931" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">180</text>
+  <line x1="964.9" y1="714" x2="964.9" y2="916" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="964.9" y="931" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">200</text>
+  <rect x="586" y="714" width="408" height="202" fill="none" stroke="#334155" stroke-width="1"/>
+  <text x="790.0" y="950" text-anchor="middle" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Manifold Pressure (kPa)  [102=0psi, 162=9psi, 200=14.5psi]</text>
+  <text x="545" y="815.0" text-anchor="middle" transform="rotate(-90 545 815.0)" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Target AFR (Stoich = 14.7)</text>
+  <polyline fill="none" stroke="#22c55e" stroke-width="2.5" points="607.9,758.9 658.9,803.8 709.9,826.2 768.1,848.7 826.4,871.1 892.0,882.3 964.9,882.3"/>
+  <circle cx="607.9" cy="758.9" r="3.6" fill="#22c55e" stroke="#0f141d" stroke-width="1"/>
+  <text x="607.9" y="749.9" text-anchor="middle" fill="#22c55e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600">12.6</text>
+  <circle cx="658.9" cy="803.8" r="3.6" fill="#22c55e" stroke="#0f141d" stroke-width="1"/>
+  <text x="658.9" y="794.8" text-anchor="middle" fill="#22c55e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600">12.2</text>
+  <circle cx="709.9" cy="826.2" r="3.6" fill="#22c55e" stroke="#0f141d" stroke-width="1"/>
+  <text x="709.9" y="817.2" text-anchor="middle" fill="#22c55e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600">12</text>
+  <circle cx="768.1" cy="848.7" r="3.6" fill="#22c55e" stroke="#0f141d" stroke-width="1"/>
+  <text x="768.1" y="839.7" text-anchor="middle" fill="#22c55e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600">11.8</text>
+  <circle cx="826.4" cy="871.1" r="3.6" fill="#22c55e" stroke="#0f141d" stroke-width="1"/>
+  <text x="826.4" y="862.1" text-anchor="middle" fill="#22c55e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600">11.6</text>
+  <circle cx="892.0" cy="882.3" r="3.6" fill="#22c55e" stroke="#0f141d" stroke-width="1"/>
+  <text x="892.0" y="873.3" text-anchor="middle" fill="#22c55e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600">11.5</text>
+  <circle cx="964.9" cy="882.3" r="3.6" fill="#22c55e" stroke="#0f141d" stroke-width="1"/>
+  <text x="964.9" y="873.3" text-anchor="middle" fill="#22c55e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600">11.5</text>
 </svg>

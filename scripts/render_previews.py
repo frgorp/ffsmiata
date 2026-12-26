@@ -174,15 +174,15 @@ def render_heatmap_svg(
 
 
 def render_curves_svg(constants):
-    width, height = 1040, 680
+    width, height = 1040, 982
     font = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
     sans = "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
 
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
         f'  <rect x="0" y="0" width="{width}" height="{height}" rx="12" fill="#0f141d" stroke="#263143" stroke-width="1.5"/>',
-        f'  <text x="28" y="34" fill="#f1f5f9" font-family="{sans}" font-size="18" font-weight="700">Idle, Enrichment &amp; Spark Correction Curves</text>',
-        f'  <text x="28" y="54" fill="#94a3b8" font-family="{sans}" font-size="12">1990 Miata 1.6L NA6 SpeedyEFI (speeduino 202501) — Stock 2-wire PWM IACV (thermowax bypassed), VTPS, GM IAT</text>',
+        f'  <text x="28" y="34" fill="#f1f5f9" font-family="{sans}" font-size="18" font-weight="700">Idle, Enrichment, Boost &amp; Spark Retard Curves</text>',
+        f'  <text x="28" y="54" fill="#94a3b8" font-family="{sans}" font-size="12">1990 Miata 1.6L NA6 FFS Supercharged SpeedyEFI (speeduino 202501) — Flow Force 380cc + DW200 + FFS eCool 5th-Inj Card</text>',
     ]
 
     def draw_panel(px, py, pw, ph, title, x_label, y_label, x_range, y_range, series, x_ticks, y_ticks):
@@ -301,6 +301,38 @@ def render_curves_svg(constants):
         ],
         [-40, -20, 0, 20, 40, 60, 80],
         [100, 115, 130, 145, 160, 175],
+    )
+
+    # Panel 5: Non-Intercooled IAT Spark Retard (shown as negative deg pulled)
+    iat_bins = get_1d(constants, "iatRetBins")
+    iat_ret_neg = [-v for v in get_1d(constants, "iatRetRates")]
+    draw_panel(
+        24, 676, 486, 282,
+        "IAT Spark Retard (Non-Intercooled MP62 Heatsoak)",
+        "Intake Air Temperature (°C)", "Timing Pulled (°)",
+        (15, 95), (-9.5, 1.5),
+        [
+            {"x": iat_bins, "y": iat_ret_neg, "color": "#ef4444", "label": "IAT Retard (°)", "label_below": True},
+        ],
+        [20, 30, 40, 50, 60, 70, 80, 90],
+        [-8, -6, -4, -2, 0],
+    )
+
+    # Panel 6: Boost Fuel Enrichment (Target AFR vs MAP 102-200 kPa)
+    map_bins = get_1d(constants, "loadBinsAFR")
+    afr_grid = get_2d(constants, "afrTable")
+    boost_maps = map_bins[9:]
+    afr_boost = [afr_grid[r][12] for r in range(9, 16)]
+    draw_panel(
+        530, 676, 486, 282,
+        "Boost Fuel Enrichment (Target AFR, 102–200 kPa)",
+        "Manifold Pressure (kPa)  [102=0psi, 162=9psi, 200=14.5psi]", "Target AFR (Stoich = 14.7)",
+        (96, 208), (11.2, 13.0),
+        [
+            {"x": boost_maps, "y": afr_boost, "color": "#22c55e", "label": "Boost Target AFR"},
+        ],
+        [102, 116, 130, 146, 162, 180, 200],
+        [11.4, 11.8, 12.2, 12.6, 13.0],
     )
 
     out.append("</svg>")

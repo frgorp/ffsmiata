@@ -49,8 +49,8 @@ A cleaned-up, drivable starter tune (`.msq`) for a **1990 Mazda Miata (NA6, 1.6L
 
 ![3D Target AFR Table](docs/afr_table_3d.svg)
 
-### Idle, Enrichment & Spark Correction Curves
-![Idle, Enrichment & Spark Correction Curves](docs/curves_overview.svg)
+### Idle, Enrichment, Boost & Spark Retard Curves
+![Idle, Enrichment, Boost & Spark Retard Curves](docs/curves_overview.svg)
 
 ---
 
