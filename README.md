@@ -4,19 +4,24 @@ A cleaned-up, drivable starter tune (`.msq`) for a **1990 Mazda Miata (NA6, 1.6L
 
 > **AI Usage Notice:** The tune modifications, `speeduino.ini` validation, and documentation in this repository were generated with AI assistance (Google Antigravity / Gemini), starting from the official [`speeduino/Tunes` `Mazda/NA6 PNP base tune.msq`](https://github.com/speeduino/Tunes) and verified against the official Speeduino `202501.7` `speeduino.ini`. This is a **starting basemap**, not a final dyno-verified tune—you must verify sensor calibrations, sync base timing with a timing light, and monitor a wideband O2 sensor before putting the engine under heavy load.
 
+> [!WARNING]
+> **Current `.msq` is still N/A-only (`20–102 kPa`)!** Because the FFS timing retard card is **disabled**, do **NOT** drive into boost (`>100 kPa`) on the current `.msq` until the ignition, VE, AFR, and IAT-retard tables are rescaled for your supercharger boost level (`~180–200 kPa`). Running N/A `25–26°` WOT timing into boost on 91 octane without intercooling will cause detonation.
+
 ---
 
-## Target Vehicle & Hardware Configuration
+## Complete Vehicle & Hardware Setup
 
 | Item | Configuration |
 | :--- | :--- |
-| **Engine** | 1.6L B6ZE (naturally aspirated, cold air intake / AFM deleted) |
-| **ECU / Board Layout** | SpeedyEFI 90–93 NA6 PnP (`pinLayout = NA6 MX5 PNP`) |
-| **Firmware Signature** | `speeduino 202501` (recommended: flash `202501.7` via SpeedyLoader) |
-| **Fuel & Injectors** | 91 octane pump gas, stock ~212 cc/min B6ZE injectors (`Req_Fuel = 12.7 ms`, `injOpen = 1.1 ms`, batch fire 1+3 & 2+4) |
-| **Ignition** | Stock 1.6L coils & igniter (`Wasted Spark`, `Going Low`, `4.5 ms` crank / `3.3 ms` run dwell), stock 4G63 CAS |
-| **Sensors** | Variable TPS (VTPS), GM open-element IAT, stock Mazda CLT, internal MAP, wideband O2 (0–5V analog) |
-| **Idle Control** | Stock 2-wire PWM IACV (`PWM Open loop`, `160 Hz`, thermowax coolant passage blocked) + **Idle Advance** stall catch |
+| **Engine & Induction** | 1.6L B6ZE + **Fast Forward Superchargers (FFS)** coldside supercharger + cold air intake (AFM deleted) |
+| **ECU / Board Layout** | Older SpeedyEFI 90–93 NA6 PnP (`pinLayout = NA6 MX5 PNP`, not Fishdog/UA4C) |
+| **Firmware Signature** | `speeduino 202501` (flash `202501.7` via SpeedyLoader) |
+| **Fuel System** | 91 octane pump gas; stock ~212 cc/min B6ZE primary injectors (`Req_Fuel = 12.7 ms`, `injOpen = 1.1 ms`, batch fire 1+3 & 2+4) + **FFS 5th injector controlled by the FFS fuel card** for boost fuel & charge cooling |
+| **Ignition & Timing** | Stock 1.6L coils & igniter (`Wasted Spark`, `Going Low`, `4.5 ms` crank / `3.3 ms` run dwell), stock 4G63 CAS; **FFS timing retard card disabled / removed** (SpeedyEFI controls 100% of spark timing) |
+| **Wideband O2 & Monitoring** | **14Point7 Spartan 3** wired to SpeedyEFI (0–5V linear: `0V = 10.0 AFR / 0.68 λ`, `5V = 20.0 AFR / 1.36 λ`, TunerStudio `14Point7` preset) + separate dash AFR gauge for live monitoring |
+| **Other Sensors** | Variable TPS (VTPS), GM open-element IAT, stock Mazda CLT, internal 2.5-bar MAP |
+| **Idle Control** | Stock 2-wire PWM IACV (`PWM Open loop`, `160 Hz`, throttle-body thermowax coolant passage blocked off) + **Idle Advance** stall catch |
+| **Boost EGO Note** | Keep EGO closed-loop disabled in boost (`egoMAPMax = 86 kPa`) while the FFS fuel card controls the 5th injector independently of SpeedyEFI |
 
 ---
 
@@ -94,6 +99,7 @@ The official `speeduino/Tunes` NA6 starter map is only rough enough to get the e
 
 ## Wideband O2 Wiring Notes (NA6)
 
-- **Do not power a wideband O2 controller from the Speeduino/SpeedyEFI board**—the Bosch LSU 4.9 heater pulls 3–5A+ PWM current.
-- **Switched 12V tap:** On non-airbag / SRS-deleted 1990 Miatas, the interior fuse box **AIR BAG** slot is a switched **IG1** circuit (live in ON & START). Use an ATO/ATC Add-A-Circuit fused to the controller spec (e.g., 5A for a 14Point7 Spartan 3 Lite, 10A for an AEM 30-0310), after verifying the hot side with a multimeter.
-- **Split grounds (recommended):** Connect **Heater Ground** to a solid chassis/engine block ground, and **Electronics / Analog Signal Ground** to the **SpeedyEFI sensor ground** so TunerStudio sees zero ground-offset skew.
+- **Do not power the Spartan 3 from the Speeduino/SpeedyEFI board**—the Bosch LSU 4.9 heater pulls 3–5A+ PWM current.
+- **Switched 12V tap:** On non-airbag / SRS-deleted 1990 Miatas, the interior fuse box **AIR BAG** slot is a switched **IG1** circuit (live in ON & START). Use an ATO/ATC Add-A-Circuit fused to **5A** (verify the hot side with a multimeter first).
+- **Split grounds (critical on Spartan 3):** Connect **Heater Ground (White)** to a solid chassis/engine block ground, and **Electronics Ground (Black)** to the **SpeedyEFI sensor ground**—never tie Black and White together.
+- **TunerStudio calibration:** `Tools → Calibrate AFR Table → 14Point7` (`0V = 10.0 AFR`, `5V = 20.0 AFR`).
