@@ -29,6 +29,9 @@ A cleaned-up, drivable starter tune (`.msq`) for a **1990 Mazda Miata (NA6, 1.6L
 
 ## Table & Curve Previews
 
+### 3D Surface Maps (VE & Ignition)
+![3D Surface Map Previews](docs/maps_3d.svg)
+
 ### VE Fuel Table (%)
 ![VE Fuel Table](docs/ve_table.svg)
 
