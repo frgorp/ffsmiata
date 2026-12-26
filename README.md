@@ -19,7 +19,7 @@ A cleaned-up, drivable starter tune (`.msq`) for a **1990 Mazda Miata (NA6, 1.6L
 | **Fuel System** | 91 octane pump gas; **Flow Force 380cc EV14** primary injectors (`Req_Fuel = 7.1 ms`, `injOpen = 1.1 ms` @ 13.2V + EV14 voltage compensation, batch fire 1+3 & 2+4) + **DeatschWerks DW200 (255 LPH)** in-tank pump + **FFS eCool 5th-injector fuel card kept active** for boost charge cooling (can be dialed light since the 380cc primaries handle the bulk of fueling evenly per cylinder) |
 | **Ignition & Timing** | Stock 1.6L coils & igniter (`Wasted Spark`, `Going Low`, `4.5 ms` crank / `3.3 ms` run dwell), stock 4G63 CAS; **FFS timing retard card disabled / removed** (SpeedyEFI controls 100% of spark timing) |
 | **Wideband O2 & Monitoring** | **14Point7 Spartan 3** wired to SpeedyEFI (0–5V linear: `0V = 10.0 AFR / 0.68 λ`, `5V = 20.0 AFR / 1.36 λ`, TunerStudio `14Point7` preset) + separate dash AFR gauge for live monitoring |
-| **Other Sensors** | Variable TPS (VTPS), GM open-element IAT, stock Mazda CLT, internal 2.5-bar MAP |
+| **Other Sensors** | Variable TPS (VTPS), **GM open-element IAT (pre-blower in CAI)**, stock Mazda CLT, internal 2.5-bar MAP |
 | **Idle Control** | Stock 2-wire PWM IACV (`PWM Open loop`, `160 Hz`, throttle-body thermowax coolant passage blocked off) + **Idle Advance** stall catch |
 | **Closed-Loop EGO** | Pre-configured for **`26–86 kPa`** (`±10%`, min CLT `65°C`, kept off before boost so EGO never fights the FFS 5th-injector card); left on `No correction` until Spartan 3 is calibrated and verified |
 
@@ -64,7 +64,7 @@ The official `speeduino/Tunes` NA6 starter map is only rough enough to get the e
    - Scaled for **Flow Force 380cc EV14 injectors** (`Req_Fuel = 7.1 ms`, `injOpen = 1.1 ms` @ 13.2V, EV14 voltage compensation curve `8.5–15.6V`) + **DW200** pump + **FFS eCool 5th-injector fuel card**. Boost VE rows (`116–200 kPa`) taper gently (`94% → 82%`) since `multiplyMAP = Fixed` scales the 4 × 380cc primaries by `MAP / 100` while the FFS 5th injector sprays eCool charge-cooling fuel on top—biased rich/safe to dial in cleanly with the Spartan 3 wideband.
 2. **Conservative 91-Octane Boosted Ignition Map (`advTable1`) + Non-Intercooled IAT Retard:**
    - **FFS timing card disabled**—SpeedyEFI controls 100% of spark timing: **12°** base idle, **31–36°** light cruise, **10–26°** at `102 kPa`, then pulling **~1.1° per PSI of boost** (extra conservative at 2000–3500 RPM where the MP62 makes instant torque: e.g., **10–16°** at `162 kPa / ~9 psi`, **9–14°** at `180 kPa / ~11.6 psi`, **8–11°** at `200 kPa / ~14.5 psi`).
-   - Aggressive **IAT spark retard** (`-2°` @ 50°C, `-4°` @ 60°C, `-6°` @ 75°C, `-8°` @ 90°C) for non-intercooled MP62 heatsoak protection, plus **`200 kPa` (~14.5 psi) spark-cut overboost protection**.
+   - Early **pre-blower IAT spark retard** (`-1°` @ 35°C, `-2°` @ 42°C, `-4°` @ 50°C, `-6°` @ 60°C, `-8°` @ 70°C) to protect against hot ambient air / underhood heatsoak since pre-blower IAT doesn't see MP62 compression heat *(if you later relocate the GM IAT post-blower into the FFS manifold, shift `iatRetBins` up to `50–90°C`)*, plus **`200 kPa` (~14.5 psi) spark-cut overboost protection**.
 3. **Fixed TPS Acceleration Enrichment:**
    - The stock map had `taeRates = 97–113%` in `PW Adder` mode (effectively doubling fuel on tip-in). Corrected to **`6–30%`** across `50–700 %/s` (`taeThresh = 45 %/s`, `aeTime = 160 ms`) for crisp VTPS response.
 4. **Stock 2-Wire PWM IACV (Thermowax Coolant Passage Blocked) + VTPS:**

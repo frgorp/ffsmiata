@@ -303,18 +303,18 @@ def render_curves_svg(constants):
         [100, 115, 130, 145, 160, 175],
     )
 
-    # Panel 5: Non-Intercooled IAT Spark Retard (shown as negative deg pulled)
+    # Panel 5: Pre-Blower GM IAT Spark Retard (shown as negative deg pulled)
     iat_bins = get_1d(constants, "iatRetBins")
     iat_ret_neg = [-v for v in get_1d(constants, "iatRetRates")]
     draw_panel(
         24, 676, 486, 282,
-        "IAT Spark Retard (Non-Intercooled MP62 Heatsoak)",
-        "Intake Air Temperature (°C)", "Timing Pulled (°)",
-        (15, 95), (-9.5, 1.5),
+        "IAT Spark Retard (Pre-Blower GM IAT)",
+        "Pre-Blower Intake Air Temp (°C)  [Relocate post-blower -> 50–90°C]", "Timing Pulled (°)",
+        (15, 75), (-9.5, 1.5),
         [
             {"x": iat_bins, "y": iat_ret_neg, "color": "#ef4444", "label": "IAT Retard (°)", "label_below": True},
         ],
-        [20, 30, 40, 50, 60, 70, 80, 90],
+        [20, 30, 40, 50, 60, 70],
         [-8, -6, -4, -2, 0],
     )
 

@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='ISO-8859-1'?>
 <msq xmlns="http://www.msefi.com/:msq">
-    <bibliography author="TunerStudio MS Dev(Beta) 3.2.05.01 - EFI Analytics, Inc." tuneComment="1990 Miata 1.6L NA6 FFS Supercharged SpeedyEFI basemap (202501): Flow Force 380cc EV14 injectors (Req_Fuel=7.1ms, injOpen=1.1ms @ 13.2V) + DW200 pump, FFS timing card DISABLED, FFS eCool 5th-injector fuel card ACTIVE (EGO off &gt;86 kPa), 20-200 kPa boosted VE/spark/AFR, 91 oct, CAI, VTPS, GM IAT, stock coils, stock 2-wire PWM IACV (thermowax blocked), Spartan 3 wideband." writeDate="Sat Dec 26 21:08:38 UTC 2026" />
+    <bibliography author="TunerStudio MS Dev(Beta) 3.2.05.01 - EFI Analytics, Inc." tuneComment="1990 Miata 1.6L NA6 FFS Supercharged SpeedyEFI basemap (202501): Flow Force 380cc EV14 injectors (Req_Fuel=7.1ms, injOpen=1.1ms @ 13.2V) + DW200 pump, FFS timing card DISABLED, FFS eCool 5th-injector fuel card ACTIVE (EGO off &gt;86 kPa), 20-200 kPa boosted VE/spark/AFR, pre-blower GM IAT retard (35-70C), 91 oct, CAI, VTPS, stock coils, stock 2-wire PWM IACV (thermowax blocked), Spartan 3 wideband." writeDate="Sat Dec 26 21:26:09 UTC 2026" />
     <versionInfo fileFormat="5.0" firmwareInfo="Speeduino+2025.01.1" nPages="15" signature="speeduino 202501" />
     <page>
         <pcVariable name="tsCanId">"CAN ID 0"</pcVariable>
@@ -796,15 +796,15 @@
       </constant>
         <constant cols="1" digits="0" name="iatRetBins" rows="6" units="C">
          20.0 
-         40.0 
+         35.0 
+         42.0 
          50.0 
          60.0 
-         75.0 
-         90.0 
+         70.0 
       </constant>
         <constant cols="1" digits="0" name="iatRetRates" rows="6" units="deg">
          0.0 
-         0.0 
+         1.0 
          2.0 
          4.0 
          6.0 
