@@ -1,0 +1,74 @@
+# 1990 Mazda Miata (NA6 1.6L) — SpeedyEFI Drivable Basemap
+
+A cleaned-up, drivable starter tune (`.msq`) for a **1990 Mazda Miata (NA6, 1.6L B6ZE)** running an older-style **SpeedyEFI NA6 Plug-and-Play (Speeduino)** ECU on **`speeduino 202501` (`202501.7`)** firmware.
+
+> **AI Usage Notice:** The tune modifications, `speeduino.ini` validation, and documentation in this repository were generated with AI assistance (Google Antigravity / Gemini), starting from the official [`speeduino/Tunes` `Mazda/NA6 PNP base tune.msq`](https://github.com/speeduino/Tunes) and verified against the official Speeduino `202501.7` `speeduino.ini`. This is a **starting basemap**, not a final dyno-verified tune—you must verify sensor calibrations, sync base timing with a timing light, and monitor a wideband O2 sensor before putting the engine under heavy load.
+
+---
+
+## Target Vehicle & Hardware Configuration
+
+| Item | Configuration |
+| :--- | :--- |
+| **Engine** | 1.6L B6ZE (naturally aspirated, cold air intake / AFM deleted) |
+| **ECU / Board Layout** | SpeedyEFI 90–93 NA6 PnP (`pinLayout = NA6 MX5 PNP`) |
+| **Firmware Signature** | `speeduino 202501` (recommended: flash `202501.7` via SpeedyLoader) |
+| **Fuel & Injectors** | 91 octane pump gas, stock ~212 cc/min B6ZE injectors (`Req_Fuel = 12.7 ms`, `injOpen = 1.1 ms`, batch fire 1+3 & 2+4) |
+| **Ignition** | Stock 1.6L coils & igniter (`Wasted Spark`, `Going Low`, `4.5 ms` crank / `3.3 ms` run dwell), stock 4G63 CAS |
+| **Sensors** | Variable TPS (VTPS), GM open-element IAT, stock Mazda CLT, internal MAP, wideband O2 (0–5V analog) |
+| **Idle Control** | IACV deleted (`iacAlgorithm = None`), mechanical warm idle (~900 RPM) + **Idle Advance** stall catch |
+
+---
+
+## Files
+
+- [`1990_Miata_1.6_SpeedyEFI_Drivable_Basemap.msq`](./1990_Miata_1.6_SpeedyEFI_Drivable_Basemap.msq) — Ready-to-load TunerStudio tune file (`speeduino 202501` signature).
+
+---
+
+## Key Changes Over the Stock GitHub NA6 Base Tune
+
+The official `speeduino/Tunes` NA6 starter map is only rough enough to get the engine running. This tune fixes several drivability bugs and tailors it for the setup above:
+
+1. **Clean 16×16 Axes, Smooth VE & AFR Tables (`incorporateAFR = Yes`):**
+   - Replaced duplicate RPM bins (`6600/6600`), lean overrun holes (`14%`), and WOT spikes (`155%`) with monotonic `600–7400 RPM` × `20–102 kPa` axes and a smooth NA 1.6L VE curve biased slightly rich/safe (~3–5%).
+   - Target AFR: **14.2** at idle (smoother without an IACV), **14.7–15.0** at light cruise, ramping smoothly to **12.6–12.8** at WOT.
+2. **Conservative 91-Octane Ignition Map (`advTable1`):**
+   - Fixed overly aggressive low-RPM WOT advance (`22°` @ 1000–2000 RPM) and flat `28°` top end. Now **12°** base idle, **31–36°** light cruise, and **10–17°** low-RPM WOT rising to **25–26°** peak above 4000 RPM, plus hot-IAT spark retard (`1–5°` above 50°C).
+3. **Fixed TPS Acceleration Enrichment:**
+   - The stock map had `taeRates = 97–113%` in `PW Adder` mode (effectively doubling fuel on tip-in). Corrected to **`6–30%`** across `50–700 %/s` (`taeThresh = 45 %/s`, `aeTime = 160 ms`) for crisp VTPS response.
+4. **IACV-Deleted Idle Stability:**
+   - Disabled `iacAlgorithm` (`None`) and `CTPSEnabled` (`Off`, for VTPS).
+   - Enabled **Idle Advance (`Added`, TPS mode)** around a **900 RPM** warm target (`CLIdleDelta = Target - RPM`: adds up to **+6°** on a 200 RPM dip to prevent stalling, pulls **-3°** on a 200 RPM flare).
+   - Added **Cold Advance** (`+2° to +4°` below 60°C CLT) and smoothed cranking/ASE/WUE curves.
+5. **Coils, Redline, Cooling Fan, DFCO & EGO:**
+   - Lowered dwell from `6.0 / 4.0 ms` to **`4.5 ms` crank / `3.3 ms` run** to protect stock 1.6L coils/igniter.
+   - Raised rev limiter from `6000 / 6300 RPM` to factory **`7000` soft / `7200` hard**.
+   - Fixed radiator fan trigger from `80°C` to **`94°C` on / `90°C` off** (matches the stock 88°C thermostat).
+   - Fixed EGO min coolant temp (stock map had `158°C` → now **`65°C`**) and pre-configured safe **EGO** (`26–86 kPa`, `±10%`) and **DFCO** (`1800 RPM`) settings—left **Off / No correction** until TPS and wideband are calibrated.
+
+---
+
+## Pre-Drive Setup Checklist (TunerStudio)
+
+1. **Back up your current tune first** (`File → Save Tune As`) and confirm `Settings → Engine Constants → Board Layout` matches **`NA6 MX5 PNP`**.
+2. **Update ECU firmware to `202501.7`** via SpeedyLoader before loading this `.msq`.
+3. **Calibrate sensors:**
+   - `Tools → Calibrate TPS` (closed throttle and WOT).
+   - `Tools → Calibrate Temperature Tables`: **IAT → GM**, **CLT → Mazda/Miata**.
+   - `Tools → Calibrate AFR Table` to match your wideband controller.
+4. **Verify base ignition timing with a timing light:**
+   - Lock timing to **10° fixed**, start the engine, adjust **Trigger Angle** until the crank pulley aligns at 10° BTDC, then switch back to **Use Table**.
+5. **Set warm mechanical idle:**
+   - At operating temp (>80°C CLT), adjust the throttle body idle air bypass screw to **~900 RPM** to match the Idle Advance target.
+6. **Enable DFCO & EGO after calibration:**
+   - Once VTPS is calibrated: set **DFCO → On**.
+   - Once wideband is wired and verified against TunerStudio: set **EGO Control → Simple** (or `PID`) and use VE Analyze Live / datalogs to fine-tune the VE table.
+
+---
+
+## Wideband O2 Wiring Notes (NA6)
+
+- **Do not power a wideband O2 controller from the Speeduino/SpeedyEFI board**—the Bosch LSU 4.9 heater pulls 3–5A+ PWM current.
+- **Switched 12V tap:** On non-airbag / SRS-deleted 1990 Miatas, the interior fuse box **AIR BAG** slot is a switched **IG1** circuit (live in ON & START). Use an ATO/ATC Add-A-Circuit fused to the controller spec (e.g., 5A for a 14Point7 Spartan 3 Lite, 10A for an AEM 30-0310), after verifying the hot side with a multimeter.
+- **Split grounds (recommended):** Connect **Heater Ground** to a solid chassis/engine block ground, and **Electronics / Analog Signal Ground** to the **SpeedyEFI sensor ground** so TunerStudio sees zero ground-offset skew.
