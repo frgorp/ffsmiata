@@ -23,6 +23,23 @@ A cleaned-up, drivable starter tune (`.msq`) for a **1990 Mazda Miata (NA6, 1.6L
 ## Files
 
 - [`1990_Miata_1.6_SpeedyEFI_Drivable_Basemap.msq`](./1990_Miata_1.6_SpeedyEFI_Drivable_Basemap.msq) — Ready-to-load TunerStudio tune file (`speeduino 202501` signature).
+- [`scripts/render_previews.py`](./scripts/render_previews.py) — Script to regenerate the SVG table previews below directly from the `.msq` file.
+
+---
+
+## Table & Curve Previews
+
+### VE Fuel Table (%)
+![VE Fuel Table](docs/ve_table.svg)
+
+### Ignition Advance Table (° BTDC — 91 Octane)
+![Ignition Advance Table](docs/ignition_table.svg)
+
+### Target AFR Table
+![Target AFR Table](docs/afr_table.svg)
+
+### Idle, Enrichment & Spark Correction Curves
+![Idle, Enrichment & Spark Correction Curves](docs/curves_overview.svg)
 
 ---
 
