@@ -539,7 +539,7 @@ def render_estimated_dyno_svg():
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
         f'  <rect x="0" y="0" width="{width}" height="{height}" rx="12" fill="#0f141d" stroke="#263143" stroke-width="1.5"/>',
-        f'  <text x="28" y="34" fill="#f1f5f9" font-family="{sans}" font-size="18" font-weight="700">Estimated WHP &amp; Torque Comparison (1.6L NA6 FFS MP62 @ ~9 psi, 91 Octane)</text>',
+        f'  <text x="28" y="34" fill="#f1f5f9" font-family="{sans}" font-size="18" font-weight="700">Estimated WHP &amp; Torque Comparison (1.6L NA6 FFS TVS900 @ ~10 psi, 91 Octane)</text>',
         f'  <rect x="28" y="46" width="{width - 56}" height="28" rx="6" fill="#3b1d1d" stroke="#ef4444" stroke-width="1"/>',
         f'  <text x="42" y="64" fill="#fecaca" font-family="{sans}" font-size="12" font-weight="700">DISCLAIMER: JUST SOME RANDO AI GUESS — Back-of-the-envelope estimate only, NOT real dyno data!</text>',
         f'  <text x="28" y="96" fill="#94a3b8" font-family="{sans}" font-size="11.5">Solid lines = Estimated WHP  |  Dotted lines = Estimated Wheel Torque (ft-lb)  |  Curves cross at 5252 RPM</text>',
@@ -603,9 +603,9 @@ def render_estimated_dyno_svg():
     lx, ly = gx + 16, gy + 14
     out.append(f'  <rect x="{lx}" y="{ly}" width="430" height="96" rx="6" fill="#0f141d" fill-opacity="0.90" stroke="#334155" stroke-width="1"/>')
     legend_items = [
-        ("#38bdf8", None,   "This SpeedyEFI Basemap (14° @ 9 psi, AFM del, FF380+DW200+eCool)"),
+        ("#38bdf8", None,   "This SpeedyEFI Basemap (13–14° @ 10 psi, AFM del, FF380+DW200+eCool)"),
         ("#f97316", None,   "Stock 1990 ECU + FFS Cards (flapper AFM, ~22–25° timing, risky)"),
-        ("#22c55e", "8,4",  "SpeedyEFI Dyno-Tuned (~18–19° @ 9 psi, same hardware)"),
+        ("#22c55e", "8,4",  "SpeedyEFI Dyno-Tuned (~18–19° @ 10 psi, same hardware)"),
         ("#64748b", None,   "Stock N/A 1.6L Miata Reference (~97 whp)"),
     ]
     for i, (col, dash, txt) in enumerate(legend_items):

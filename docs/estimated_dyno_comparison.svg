@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="980" height="600" viewBox="0 0 980 600">
   <rect x="0" y="0" width="980" height="600" rx="12" fill="#0f141d" stroke="#263143" stroke-width="1.5"/>
-  <text x="28" y="34" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Estimated WHP &amp; Torque Comparison (1.6L NA6 FFS MP62 @ ~9 psi, 91 Octane)</text>
+  <text x="28" y="34" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Estimated WHP &amp; Torque Comparison (1.6L NA6 FFS TVS900 @ ~10 psi, 91 Octane)</text>
   <rect x="28" y="46" width="924" height="28" rx="6" fill="#3b1d1d" stroke="#ef4444" stroke-width="1"/>
   <text x="42" y="64" fill="#fecaca" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">DISCLAIMER: JUST SOME RANDO AI GUESS — Back-of-the-envelope estimate only, NOT real dyno data!</text>
   <text x="28" y="96" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">Solid lines = Estimated WHP  |  Dotted lines = Estimated Wheel Torque (ft-lb)  |  Curves cross at 5252 RPM</text>
@@ -67,11 +67,11 @@
   <text x="818.0" y="358.5" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">~96 whp (stock NA 1.6)</text>
   <rect x="90" y="132" width="430" height="96" rx="6" fill="#0f141d" fill-opacity="0.90" stroke="#334155" stroke-width="1"/>
   <line x1="102" y1="148" x2="126" y2="148" stroke="#38bdf8" stroke-width="2.8"/>
-  <text x="134" y="152" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11">This SpeedyEFI Basemap (14° @ 9 psi, AFM del, FF380+DW200+eCool)</text>
+  <text x="134" y="152" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11">This SpeedyEFI Basemap (13–14° @ 10 psi, AFM del, FF380+DW200+eCool)</text>
   <line x1="102" y1="169" x2="126" y2="169" stroke="#f97316" stroke-width="2.8"/>
   <text x="134" y="173" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11">Stock 1990 ECU + FFS Cards (flapper AFM, ~22–25° timing, risky)</text>
   <line x1="102" y1="190" x2="126" y2="190" stroke="#22c55e" stroke-width="2.8" stroke-dasharray="8,4"/>
-  <text x="134" y="194" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11">SpeedyEFI Dyno-Tuned (~18–19° @ 9 psi, same hardware)</text>
+  <text x="134" y="194" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11">SpeedyEFI Dyno-Tuned (~18–19° @ 10 psi, same hardware)</text>
   <line x1="102" y1="211" x2="126" y2="211" stroke="#64748b" stroke-width="2.8"/>
   <text x="134" y="215" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11">Stock N/A 1.6L Miata Reference (~97 whp)</text>
 </svg>
