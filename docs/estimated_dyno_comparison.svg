@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="600" viewBox="0 0 980 600">
+  <rect x="0" y="0" width="980" height="600" rx="12" fill="#0f141d" stroke="#263143" stroke-width="1.5"/>
+  <text x="28" y="34" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Estimated WHP &amp; Torque Comparison (1.6L NA6 FFS MP62 @ ~9 psi, 91 Octane)</text>
+  <rect x="28" y="46" width="924" height="28" rx="6" fill="#3b1d1d" stroke="#ef4444" stroke-width="1"/>
+  <text x="42" y="64" fill="#fecaca" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">DISCLAIMER: JUST SOME RANDO AI GUESS — Back-of-the-envelope estimate only, NOT real dyno data!</text>
+  <text x="28" y="96" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">Solid lines = Estimated WHP  |  Dotted lines = Estimated Wheel Torque (ft-lb)  |  Curves cross at 5252 RPM</text>
+  <rect x="74" y="118" width="864" height="416" rx="4" fill="#151c28" stroke="#334155" stroke-width="1"/>
+  <line x1="74" y1="490.2" x2="938" y2="490.2" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="64" y="494.2" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">40</text>
+  <line x1="74" y1="446.4" x2="938" y2="446.4" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="64" y="450.4" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">60</text>
+  <line x1="74" y1="402.6" x2="938" y2="402.6" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="64" y="406.6" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">80</text>
+  <line x1="74" y1="358.8" x2="938" y2="358.8" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="64" y="362.8" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">100</text>
+  <line x1="74" y1="315.1" x2="938" y2="315.1" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="64" y="319.1" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">120</text>
+  <line x1="74" y1="271.3" x2="938" y2="271.3" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="64" y="275.3" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">140</text>
+  <line x1="74" y1="227.5" x2="938" y2="227.5" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="64" y="231.5" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">160</text>
+  <line x1="74" y1="183.7" x2="938" y2="183.7" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="64" y="187.7" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">180</text>
+  <line x1="74" y1="139.9" x2="938" y2="139.9" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="64" y="143.9" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">200</text>
+  <line x1="106.0" y1="118" x2="106.0" y2="534" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="106.0" y="554" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">2000</text>
+  <line x1="186.0" y1="118" x2="186.0" y2="534" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="186.0" y="554" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">2500</text>
+  <line x1="266.0" y1="118" x2="266.0" y2="534" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="266.0" y="554" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">3000</text>
+  <line x1="346.0" y1="118" x2="346.0" y2="534" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="346.0" y="554" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">3500</text>
+  <line x1="426.0" y1="118" x2="426.0" y2="534" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="426.0" y="554" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">4000</text>
+  <line x1="506.0" y1="118" x2="506.0" y2="534" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="506.0" y="554" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">4500</text>
+  <line x1="586.0" y1="118" x2="586.0" y2="534" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="586.0" y="554" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">5000</text>
+  <line x1="666.0" y1="118" x2="666.0" y2="534" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="666.0" y="554" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">5500</text>
+  <line x1="746.0" y1="118" x2="746.0" y2="534" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="746.0" y="554" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">6000</text>
+  <line x1="826.0" y1="118" x2="826.0" y2="534" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="826.0" y="554" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">6500</text>
+  <line x1="906.0" y1="118" x2="906.0" y2="534" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="906.0" y="554" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">7000</text>
+  <line x1="626.3" y1="118" x2="626.3" y2="534" stroke="#475569" stroke-width="1" stroke-dasharray="5,5"/>
+  <text x="630.3" y="526" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5">5252 RPM</text>
+  <text x="506.0" y="584" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Engine Speed (RPM)</text>
+  <text x="22" y="326.0" text-anchor="middle" transform="rotate(-90 22 326.0)" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Estimated WHP / Wheel Torque (ft-lb)</text>
+  <polyline fill="none" stroke="#64748b" stroke-width="1.8" stroke-opacity="0.75" points="106.0,517.8 186.0,498.5 266.0,479.0 346.0,459.6 426.0,439.4 506.0,420.1 586.0,400.7 626.3,391.7 666.0,385.1 746.0,372.6 826.0,366.5 874.0,368.0 906.0,373.5"/>
+  <polyline fill="none" stroke="#64748b" stroke-width="1.4" stroke-opacity="0.55" stroke-dasharray="3,4" points="106.0,420.1 186.0,411.4 266.0,404.8 346.0,400.4 426.0,396.1 506.0,393.9 586.0,391.7 626.3,391.7 666.0,393.9 746.0,398.3 826.0,407.0 874.0,415.8 906.0,424.5"/>
+  <polyline fill="none" stroke="#f97316" stroke-width="1.9" stroke-opacity="0.8" stroke-dasharray="4,4" points="106.0,297.5 186.0,275.6 266.0,264.7 346.0,258.1 426.0,255.9 506.0,253.7 586.0,255.9 626.3,258.1 666.0,260.3 746.0,266.9 826.0,273.5 874.0,284.4 906.0,295.3"/>
+  <polyline fill="none" stroke="#38bdf8" stroke-width="1.9" stroke-opacity="0.85" stroke-dasharray="4,4" points="106.0,284.4 186.0,266.9 266.0,258.1 346.0,253.7 426.0,251.6 506.0,251.6 586.0,253.7 626.3,255.9 666.0,258.1 746.0,264.7 826.0,275.6 874.0,284.4 906.0,293.2"/>
+  <polyline fill="none" stroke="#22c55e" stroke-width="1.9" stroke-opacity="0.8" stroke-dasharray="4,4" points="106.0,271.3 186.0,251.6 266.0,240.6 346.0,234.0 426.0,229.7 506.0,227.5 586.0,229.7 626.3,231.9 666.0,234.0 746.0,240.6 826.0,247.2 874.0,258.1 906.0,269.1"/>
+  <polyline fill="none" stroke="#f97316" stroke-width="2.8" stroke-opacity="0.95" points="106.0,471.2 186.0,433.9 266.0,398.9 346.0,364.8 426.0,332.6 506.0,300.2 586.0,271.5 626.3,258.1 666.0,245.4 746.0,222.7 826.0,201.2 874.0,197.9 906.0,201.4"/>
+  <polyline fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-opacity="1.0" points="106.0,466.1 186.0,429.8 266.0,395.2 346.0,361.9 426.0,329.3 506.0,298.2 586.0,269.3 626.3,255.9 666.0,243.0 746.0,220.0 826.0,203.8 874.0,197.9 906.0,198.4"/>
+  <polyline fill="none" stroke="#22c55e" stroke-width="2.8" stroke-opacity="0.95" stroke-dasharray="9,4" points="106.0,461.1 186.0,422.6 266.0,385.1 346.0,348.8 426.0,312.6 506.0,277.6 586.0,246.3 626.3,231.9 666.0,217.8 746.0,192.7 826.0,168.6 874.0,164.0 906.0,166.4"/>
+  <circle cx="874.0" cy="164.0" r="4.2" fill="#22c55e" stroke="#0f141d" stroke-width="1.2"/>
+  <text x="866.0" y="154.0" text-anchor="end" fill="#22c55e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">~189 whp (tuned ~18–19°)</text>
+  <circle cx="874.0" cy="197.9" r="4.2" fill="#f97316" stroke="#0f141d" stroke-width="1.2"/>
+  <text x="866.0" y="187.9" text-anchor="end" fill="#f97316" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">~174 whp (stock ECU + FFS)</text>
+  <circle cx="874.0" cy="197.9" r="4.2" fill="#38bdf8" stroke="#0f141d" stroke-width="1.2"/>
+  <text x="866.0" y="212.9" text-anchor="end" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">~174 whp (this 14° basemap)</text>
+  <circle cx="826.0" cy="366.5" r="4.2" fill="#94a3b8" stroke="#0f141d" stroke-width="1.2"/>
+  <text x="818.0" y="358.5" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">~96 whp (stock NA 1.6)</text>
+  <rect x="90" y="132" width="430" height="96" rx="6" fill="#0f141d" fill-opacity="0.90" stroke="#334155" stroke-width="1"/>
+  <line x1="102" y1="148" x2="126" y2="148" stroke="#38bdf8" stroke-width="2.8"/>
+  <text x="134" y="152" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11">This SpeedyEFI Basemap (14° @ 9 psi, AFM del, FF380+DW200+eCool)</text>
+  <line x1="102" y1="169" x2="126" y2="169" stroke="#f97316" stroke-width="2.8"/>
+  <text x="134" y="173" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11">Stock 1990 ECU + FFS Cards (flapper AFM, ~22–25° timing, risky)</text>
+  <line x1="102" y1="190" x2="126" y2="190" stroke="#22c55e" stroke-width="2.8" stroke-dasharray="8,4"/>
+  <text x="134" y="194" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11">SpeedyEFI Dyno-Tuned (~18–19° @ 9 psi, same hardware)</text>
+  <line x1="102" y1="211" x2="126" y2="211" stroke="#64748b" stroke-width="2.8"/>
+  <text x="134" y="215" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11">Stock N/A 1.6L Miata Reference (~97 whp)</text>
+</svg>

@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='ISO-8859-1'?>
 <msq xmlns="http://www.msefi.com/:msq">
-    <bibliography author="TunerStudio MS Dev(Beta) 3.2.05.01 - EFI Analytics, Inc." tuneComment="1990 Miata 1.6L NA6 FFS Supercharged SpeedyEFI basemap (202501): Flow Force 380cc EV14 injectors (Req_Fuel=7.1ms, injOpen=1.1ms @ 13.2V) + DW200 pump, FFS timing card DISABLED, FFS eCool 5th-injector fuel card ACTIVE (EGO off &gt;86 kPa), 20-200 kPa boosted VE/spark/AFR, pre-blower GM IAT retard (35-70C), 91 oct, CAI, VTPS, stock coils, stock 2-wire PWM IACV (thermowax blocked), Spartan 3 wideband." writeDate="Sat Dec 26 21:26:09 UTC 2026" />
+    <bibliography author="TunerStudio MS Dev(Beta) 3.2.05.01 - EFI Analytics, Inc." tuneComment="1990 Miata 1.6L NA6 FFS Supercharged SpeedyEFI basemap (202501, post-audit): Flow Force 380cc EV14 (Req_Fuel=7.1ms, injOpen=1.1ms) + DW200 + FFS eCool 5th-injector card (FFS timing card DISABLED), ultra-safe 20-200 kPa boosted spark (14 deg @ 9 psi) + steeper pre-blower IAT retard (25-65C), 184 kPa overboost cut (Spark+Fuel), 3.8ms dwell, fixed ASE taper &amp; airDen kink." writeDate="Sat Dec 26 21:49:22 UTC 2026" />
     <versionInfo fileFormat="5.0" firmwareInfo="Speeduino+2025.01.1" nPages="15" signature="speeduino 202501" />
     <page>
         <pcVariable name="tsCanId">"CAN ID 0"</pcVariable>
         <pcVariable digits="0" name="rpmhigh" units="rpm">8000.0</pcVariable>
-        <pcVariable digits="0" name="rpmwarn" units="rpm">3000.0</pcVariable>
-        <pcVariable digits="0" name="rpmdang" units="rpm">5000.0</pcVariable>
+        <pcVariable digits="0" name="rpmwarn" units="rpm">6500.0</pcVariable>
+        <pcVariable digits="0" name="rpmdang" units="rpm">7000.0</pcVariable>
         <pcVariable digits="0" name="maphigh" units="kPa">255.0</pcVariable>
         <pcVariable digits="0" name="mapwarn" units="kPa">200.0</pcVariable>
         <pcVariable digits="0" name="mapdang" units="kPa">245.0</pcVariable>
@@ -448,12 +448,12 @@
         <pcVariable digits="0" name="tsEtRollOut" units="in">0.0</pcVariable>
     </page>
     <page number="0" size="128">
-        <constant digits="1" name="aseTaperTime" units="S">25.5</constant>
+        <constant digits="1" name="aseTaperTime" units="S">4.0</constant>
         <constant digits="0" name="aeColdPct" units="%">125.0</constant>
         <constant digits="0" name="aeColdTaperMin" units="C">20.0</constant>
         <constant name="aeMode">"TPS"</constant>
         <constant name="battVCorMode">"Open Time only"</constant>
-        <constant name="SoftLimitMode">"Fixed"</constant>
+        <constant name="SoftLimitMode">"Relative "</constant>
         <constant name="useTachoSweep">"Off"</constant>
         <constant name="aeApplyMode">"PW Adder"</constant>
         <constant name="multiplyMAP">"Fixed"</constant>
@@ -537,7 +537,7 @@
         <constant digits="0" name="baroMax" units="kpa">121.0</constant>
         <constant digits="0" name="EMAPMin" units="kpa">-1.0</constant>
         <constant digits="0" name="EMAPMax" units="kpa">65535.0</constant>
-        <constant name="fanWhenOff">"Yes"</constant>
+        <constant name="fanWhenOff">"No"</constant>
         <constant name="fanWhenCranking">"No"</constant>
         <constant name="useDwellMap">"No"</constant>
         <constant name="fanEnable">"On/Off"</constant>
@@ -683,12 +683,12 @@
          10.0 11.0 12.0 15.0 19.0 22.0 24.0 26.0 27.0 27.0 27.0 27.0 27.0 27.0 27.0 27.0 
          10.0 10.0 12.0 14.0 17.0 20.0 22.0 24.0 25.0 25.0 26.0 26.0 26.0 26.0 26.0 26.0 
          10.0 10.0 12.0 14.0 17.0 20.0 22.0 24.0 25.0 25.0 25.0 26.0 26.0 26.0 26.0 26.0 
-         9.0 9.0 10.0 12.0 14.0 17.0 19.0 21.0 22.0 22.0 23.0 23.0 23.0 23.0 23.0 23.0 
-         8.0 8.0 9.0 11.0 12.0 15.0 17.0 19.0 20.0 20.0 21.0 21.0 21.0 21.0 21.0 21.0 
-         8.0 8.0 9.0 10.0 11.0 13.0 14.0 16.0 17.0 17.0 18.0 18.0 18.0 18.0 18.0 18.0 
-         8.0 8.0 8.0 9.0 10.0 11.0 12.0 14.0 15.0 15.0 16.0 16.0 16.0 16.0 16.0 16.0 
-         7.0 7.0 8.0 8.0 9.0 10.0 10.0 12.0 12.0 13.0 13.0 14.0 14.0 14.0 14.0 14.0 
-         7.0 7.0 7.0 8.0 8.0 8.0 9.0 10.0 10.0 11.0 11.0 11.0 11.0 11.0 11.0 11.0 
+         9.0 9.0 10.0 12.0 14.0 16.0 18.0 20.0 21.0 21.0 22.0 22.0 22.0 22.0 22.0 22.0 
+         8.0 8.0 9.0 10.0 11.0 13.0 15.0 17.0 18.0 18.0 19.0 19.0 19.0 19.0 19.0 19.0 
+         8.0 8.0 9.0 9.0 10.0 11.0 13.0 14.0 15.0 15.0 16.0 16.0 16.0 16.0 16.0 16.0 
+         7.0 7.0 8.0 8.0 9.0 10.0 11.0 12.0 13.0 13.0 14.0 14.0 14.0 14.0 14.0 14.0 
+         7.0 7.0 7.0 8.0 8.0 9.0 9.0 10.0 11.0 11.0 12.0 12.0 12.0 12.0 12.0 12.0 
+         6.0 6.0 7.0 7.0 7.0 8.0 8.0 9.0 9.0 10.0 10.0 10.0 10.0 10.0 10.0 10.0 
       </constant>
         <constant cols="1" digits="0" name="rpmBins2" rows="16" units="RPM">
          600.0 
@@ -729,7 +729,7 @@
     </page>
     <page number="3" size="128">
         <constant digits="0" name="TrigAng" units="Deg">0.0</constant>
-        <constant digits="0" name="FixAng" units="Deg">0.0</constant>
+        <constant digits="0" name="FixAng" units="Deg">10.0</constant>
         <constant digits="0" name="CrankAng" units="Deg">10.0</constant>
         <constant digits="0" name="TrigAngMul">10.0</constant>
         <constant name="TrigEdge">"RISING"</constant>
@@ -752,12 +752,12 @@
         <constant name="TrigFilter">"Weak"</constant>
         <constant name="ignCranklock">"On"</constant>
         <constant digits="1" name="dwellcrank" units="ms">4.5</constant>
-        <constant digits="1" name="dwellrun" units="ms">3.3</constant>
+        <constant digits="1" name="dwellrun" units="ms">3.8</constant>
         <constant digits="0" name="numTeeth" units="teeth">36.0</constant>
         <constant digits="0" name="missingTeeth" units="teeth">1.0</constant>
         <constant digits="0" name="crankRPM" units="rpm">400.0</constant>
         <constant digits="1" name="tpsflood" units="%">90.0</constant>
-        <constant digits="0" name="SoftRevLim" units="rpm">7000.0</constant>
+        <constant digits="0" name="SoftRevLim" units="rpm">6800.0</constant>
         <constant digits="0" name="SoftLimRetard" units="deg">10.0</constant>
         <constant digits="1" name="SoftLimMax" units="s">2.0</constant>
         <constant digits="0" name="hardRevLim" units="rpm">7200.0</constant>
@@ -785,7 +785,7 @@
          75.0 
          82.0 
       </constant>
-        <constant digits="0" name="dwellLim" units="ms">12.0</constant>
+        <constant digits="0" name="dwellLim" units="ms">8.0</constant>
         <constant cols="1" digits="0" name="dwellRates" rows="6" units="%">
          106.0 
          105.0 
@@ -795,12 +795,12 @@
          85.0 
       </constant>
         <constant cols="1" digits="0" name="iatRetBins" rows="6" units="C">
-         20.0 
-         35.0 
-         42.0 
-         50.0 
-         60.0 
-         70.0 
+         25.0 
+         32.0 
+         38.0 
+         45.0 
+         55.0 
+         65.0 
       </constant>
         <constant cols="1" digits="0" name="iatRetRates" rows="6" units="deg">
          0.0 
@@ -875,8 +875,8 @@
         <constant cols="1" digits="0" name="idleAdvBins" rows="6" units="RPM">
          -200.0 
          -100.0 
-         -50.0 
-         50.0 
+         -40.0 
+         40.0 
          100.0 
          200.0 
       </constant>
@@ -884,11 +884,11 @@
          -3.0 
          -1.0 
          0.0 
-         2.0 
-         4.0 
+         0.0 
+         3.0 
          6.0 
       </constant>
-        <constant digits="0" name="engineProtectMaxRPM" units="rpm">2500.0</constant>
+        <constant digits="0" name="engineProtectMaxRPM" units="rpm">2000.0</constant>
         <constant digits="0" name="vvt2CL0DutyAng" units="deg">0.0</constant>
         <constant name="vvt2PWMdir">"Advance"</constant>
         <constant name="inj4CylPairing">"1+3 &amp; 2+4"</constant>
@@ -979,7 +979,7 @@
         <constant name="egoType">"Wide Band"</constant>
         <constant name="boostEnabled">"Off"</constant>
         <constant name="vvtEnabled">"Off"</constant>
-        <constant name="engineProtectType">"Spark Only"</constant>
+        <constant name="engineProtectType">"Both"</constant>
         <constant digits="0" name="egoKP" units="%">100.0</constant>
         <constant digits="0" name="egoKI" units="%">20.0</constant>
         <constant digits="0" name="egoKD" units="%">0.0</constant>
@@ -1039,7 +1039,7 @@
          100.0 
          95.0 
          91.0 
-         83.0 
+         88.0 
          81.0 
          74.0 
       </constant>
@@ -1056,7 +1056,7 @@
         <constant digits="2" name="idleKP" units="%">1.5</constant>
         <constant digits="2" name="idleKI" units="%">0.25</constant>
         <constant digits="3" name="idleKD" units="%">0.0</constant>
-        <constant digits="0" name="boostLimit" units="kPa">200.0</constant>
+        <constant digits="0" name="boostLimit" units="kPa">184.0</constant>
         <constant digits="0" name="boostKP" units="%">35.0</constant>
         <constant digits="0" name="boostKI" units="%">38.0</constant>
         <constant digits="0" name="boostKD" units="%">1.0</constant>
@@ -1697,8 +1697,8 @@
         <constant digits="0" name="afrProtectMAP" units="kPa">150.0</constant>
         <constant digits="0" name="afrProtectRPM" units="RPM">4500.0</constant>
         <constant digits="1" name="afrProtectTPS" units="%">50.0</constant>
-        <constant digits="3" name="afrProtectDeviationLambda" units="Lambda">0.9863946</constant>
-        <constant digits="1" name="afrProtectDeviation" units="AFR">14.5</constant>
+        <constant digits="3" name="afrProtectDeviationLambda" units="Lambda">0.1361</constant>
+        <constant digits="1" name="afrProtectDeviation" units="AFR">2.0</constant>
         <constant digits="1" name="afrProtectCutTime" units="seconds">0.2</constant>
         <constant digits="1" name="afrProtectReactivationTPS" units="%">30.0</constant>
     </page>
@@ -2394,10 +2394,10 @@
         <constant digits="0" name="airConIdleUpRPMAdder" units="Added Target RPM">200.0</constant>
         <constant digits="1" name="airConPwmFanMinDuty" units="%">30.0</constant>
         <constant cols="1" digits="0" name="rollingProtRPMDelta" rows="4" units="RPM">
-         -300.0 
-         -200.0 
+         -150.0 
          -100.0 
-         -50.0 
+         -60.0 
+         -20.0 
       </constant>
         <constant cols="1" digits="0" name="rollingProtCutPercent" rows="4" units="%">
          50.0 

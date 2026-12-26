@@ -5,7 +5,7 @@ A cleaned-up, drivable starter tune (`.msq`) for a **1990 Mazda Miata (NA6, 1.6L
 > **AI Usage Notice:** The tune modifications, `speeduino.ini` validation, and documentation in this repository were generated with AI assistance (Google Antigravity / Gemini), starting from the official [`speeduino/Tunes` `Mazda/NA6 PNP base tune.msq`](https://github.com/speeduino/Tunes) and verified against the official Speeduino `202501.7` `speeduino.ini`. This is a **starting basemap**, not a final dyno-verified tune—you must verify sensor calibrations, sync base timing with a timing light, and monitor a wideband O2 sensor before putting the engine under heavy load.
 
 > [!IMPORTANT]
-> **Boosted FFS Starting Tune (`20–200 kPa`, Flow Force 380cc + DW200 + FFS eCool 5th-Injector Card):** This `.msq` is scaled for **4 × Flow Force 380cc EV14 primaries + DW200 fuel pump** with the **FFS timing retard card disabled** and the **FFS eCool 5th-injector fuel card kept active** for upstream charge cooling. It includes conservative 91-octane boost spark retard (`~1.1°/psi`), non-intercooled IAT spark retard (up to `-8°`), a `200 kPa` (~14.5 psi) overboost cut, and EGO capped at `86 kPa` so it won't fight the 5th injector. **Verify 10° BTDC base timing with a timing light**, cross-check your Flow Force kit's serial-matched deadtime card, and **ease into boost gradually while watching your Spartan 3 wideband** (`11.5–11.8 AFR`) before full-throttle pulls.
+> **Boosted FFS Starting Tune (`20–200 kPa`, Flow Force 380cc + DW200 + FFS eCool 5th-Injector Card):** This `.msq` is scaled for **4 × Flow Force 380cc EV14 primaries + DW200 fuel pump** with the **FFS timing retard card disabled** and the **FFS eCool 5th-injector fuel card kept active** for upstream charge cooling. It includes ultra-safe 91-octane boost spark retard (`14°` peak @ 9 psi), early pre-blower IAT spark retard (`25–65°C`, up to `-8°`), a **`184 kPa` (~12.2 psi)** Spark+Fuel overboost cut, and EGO capped at `86 kPa` so it won't fight the 5th injector. **Verify 10° BTDC base timing with a timing light** (`FixAng` is already pre-set to `10°`), cross-check your Flow Force kit's serial-matched deadtime card, and **ease into boost gradually while watching your Spartan 3 wideband** (`11.5–11.8 AFR`) before full-throttle pulls.
 
 ---
 
@@ -17,7 +17,7 @@ A cleaned-up, drivable starter tune (`.msq`) for a **1990 Mazda Miata (NA6, 1.6L
 | **ECU / Board Layout** | Older SpeedyEFI 90–93 NA6 PnP (`pinLayout = NA6 MX5 PNP`, not Fishdog/UA4C) |
 | **Firmware Signature** | `speeduino 202501` (flash `202501.7` via SpeedyLoader) |
 | **Fuel System** | 91 octane pump gas; **Flow Force 380cc EV14** primary injectors (`Req_Fuel = 7.1 ms`, `injOpen = 1.1 ms` @ 13.2V + EV14 voltage compensation, batch fire 1+3 & 2+4) + **DeatschWerks DW200 (255 LPH)** in-tank pump + **FFS eCool 5th-injector fuel card kept active** for boost charge cooling (can be dialed light since the 380cc primaries handle the bulk of fueling evenly per cylinder) |
-| **Ignition & Timing** | Stock 1.6L coils & igniter (`Wasted Spark`, `Going Low`, `4.5 ms` crank / `3.3 ms` run dwell), stock 4G63 CAS; **FFS timing retard card disabled / removed** (SpeedyEFI controls 100% of spark timing) |
+| **Ignition & Timing** | Stock 1.6L coils & igniter (`Wasted Spark`, `Going Low`, `4.5 ms` crank / `3.8 ms` run dwell [`~3.5 ms` @ 14.2V], `8.0 ms` max limit), stock 4G63 CAS; **FFS timing retard card disabled / removed** (SpeedyEFI controls 100% of spark timing) |
 | **Wideband O2 & Monitoring** | **14Point7 Spartan 3** wired to SpeedyEFI (0–5V linear: `0V = 10.0 AFR / 0.68 λ`, `5V = 20.0 AFR / 1.36 λ`, TunerStudio `14Point7` preset) + separate dash AFR gauge for live monitoring |
 | **Other Sensors** | Variable TPS (VTPS), **GM open-element IAT (pre-blower in CAI)**, stock Mazda CLT, internal 2.5-bar MAP |
 | **Idle Control** | Stock 2-wire PWM IACV (`PWM Open loop`, `160 Hz`, throttle-body thermowax coolant passage blocked off) + **Idle Advance** stall catch |
@@ -52,6 +52,11 @@ A cleaned-up, drivable starter tune (`.msq`) for a **1990 Mazda Miata (NA6, 1.6L
 ### Idle, Enrichment, Boost & Spark Retard Curves
 ![Idle, Enrichment, Boost & Spark Retard Curves](docs/curves_overview.svg)
 
+### Estimated WHP & Torque Comparison *(Just Some Rando AI Guess — Not Real Dyno Data!)*
+> **Disclaimer:** The chart below is strictly a back-of-the-envelope AI guesstimate for rough intuition—**not** real dyno measurements. Actual output depends heavily on pulley size, blower health, header/exhaust, ambient temp, eCool spray rate, and engine condition.
+
+![Estimated WHP & Torque Comparison](docs/estimated_dyno_comparison.svg)
+
 ---
 
 ## Key Changes Over the Stock GitHub NA6 Base Tune
@@ -62,9 +67,9 @@ The official `speeduino/Tunes` NA6 starter map is only rough enough to get the e
    - Rescaled all three tables to `600–7400 RPM` × `20–200 kPa` (~14.5 psi ceiling), replacing the stock GitHub map's duplicate RPM bins (`6600/6600`), lean overrun holes (`14%`), and WOT spikes (`155%`).
    - Target AFR: **14.2** at idle, **14.7** flat across light cruise, **12.6** at atmospheric WOT (`102 kPa`), ramping smoothly to **11.5–11.8** in boost (`146–200 kPa`).
    - Scaled for **Flow Force 380cc EV14 injectors** (`Req_Fuel = 7.1 ms`, `injOpen = 1.1 ms` @ 13.2V, EV14 voltage compensation curve `8.5–15.6V`) + **DW200** pump + **FFS eCool 5th-injector fuel card**. Boost VE rows (`116–200 kPa`) taper gently (`94% → 82%`) since `multiplyMAP = Fixed` scales the 4 × 380cc primaries by `MAP / 100` while the FFS 5th injector sprays eCool charge-cooling fuel on top—biased rich/safe to dial in cleanly with the Spartan 3 wideband.
-2. **Conservative 91-Octane Boosted Ignition Map (`advTable1`) + Non-Intercooled IAT Retard:**
-   - **FFS timing card disabled**—SpeedyEFI controls 100% of spark timing: **12°** base idle, **31–36°** light cruise, **10–26°** at `102 kPa`, then pulling **~1.1° per PSI of boost** (extra conservative at 2000–3500 RPM where the MP62 makes instant torque: e.g., **10–16°** at `162 kPa / ~9 psi`, **9–14°** at `180 kPa / ~11.6 psi`, **8–11°** at `200 kPa / ~14.5 psi`).
-   - Early **pre-blower IAT spark retard** (`-1°` @ 35°C, `-2°` @ 42°C, `-4°` @ 50°C, `-6°` @ 60°C, `-8°` @ 70°C) to protect against hot ambient air / underhood heatsoak since pre-blower IAT doesn't see MP62 compression heat *(if you later relocate the GM IAT post-blower into the FFS manifold, shift `iatRetBins` up to `50–90°C`)*, plus **`200 kPa` (~14.5 psi) spark-cut overboost protection**.
+2. **Ultra-Safe 91-Octane Boosted Ignition Map (`advTable1`) + Pre-Blower IAT Retard:**
+   - **FFS timing card disabled**—SpeedyEFI controls 100% of spark timing: **12°** base idle, **31–36°** light cruise, **10–26°** at `102 kPa`, then conservative boost retard for initial pulls (**9–14°** at `162 kPa / ~9 psi`, **8–12°** at `180 kPa / ~11.6 psi`, **7–10°** at `200 kPa / ~14.5 psi`).
+   - Early **pre-blower IAT spark retard** (`0°` @ 25°C, `-1°` @ 32°C, `-2°` @ 38°C, `-4°` @ 45°C, `-6°` @ 55°C, `-8°` @ 65°C) to protect against hot ambient air / underhood heatsoak since pre-blower IAT doesn't see MP62 compression heat *(if you later relocate the GM IAT post-blower into the FFS manifold, shift `iatRetBins` up to `50–90°C`)*, plus **`184 kPa` (~12.2 psi) Spark+Fuel overboost protection**.
 3. **Fixed TPS Acceleration Enrichment:**
    - The stock map had `taeRates = 97–113%` in `PW Adder` mode (effectively doubling fuel on tip-in). Corrected to **`6–30%`** across `50–700 %/s` (`taeThresh = 45 %/s`, `aeTime = 160 ms`) for crisp VTPS response.
 4. **Stock 2-Wire PWM IACV (Thermowax Coolant Passage Blocked) + VTPS:**
@@ -72,9 +77,10 @@ The official `speeduino/Tunes` NA6 starter map is only rough enough to get the e
    - Pre-configured safe closed-loop limits (`22%–75%` duty, avoiding the NA6 valve's bottom dead/inversion zone) and gentle PID gains (`P=1.5, I=0.25, D=0`) if you later switch to `PWM Closed+Open loop`.
    - Set `CTPSEnabled = Off` (for VTPS) and enabled **Idle Advance (`Added`, TPS mode)** tracking the CLT idle target curve (`1450 RPM` cold → `900 RPM` warm; `CLIdleDelta = Target - RPM`: adds up to **+6°** on a 200 RPM dip, pulls **-3°** on a 200 RPM flare).
    - Added **Cold Advance** (`+2° to +4°` below 60°C CLT) and smoothed cranking/ASE/WUE curves.
-5. **Coils, Redline, Cooling Fan, DFCO & EGO:**
-   - Lowered dwell from `6.0 / 4.0 ms` to **`4.5 ms` crank / `3.3 ms` run** to protect stock 1.6L coils/igniter.
-   - Raised rev limiter from `6000 / 6300 RPM` to factory **`7000` soft / `7200` hard**.
+5. **Coils, Redline, Cooling Fan, Air Density, ASE & EGO Fixes (including blind-audit catches):**
+   - Set dwell to **`4.5 ms` crank / `3.8 ms` run** (`~3.5 ms` @ 14.2V; `dwellLim = 8.0 ms`) for reliable boost spark on stock 1.6L coils (pair with 1-step colder NGK BKR7E plugs gapped to `0.028"`).
+   - Fixed rev limiter & engine protection: switched `engineProtectType` from `Spark Only` → **`Both`** (cuts spark + primary fuel so raw fuel isn't dumped into the hot tubular header), set `SoftLimitMode = Relative` (`-10°` at `6800 RPM`), `hardRevLim = 7200 RPM`, and tightened rolling cut deltas (`-150 / -100 / -60 / -20 RPM`) so rolling cut doesn't overlap the soft limiter.
+   - Fixed leftover stock GitHub map bugs: `aseTaperTime` (`25.5 s` → **`4.0 s`**), `airDenRates` kink at `62°C` (`83%` → **`88%`**), `FixAng` pre-set to **`10.0°`**, `fanWhenOff = No`, symmetric Idle Advance deadband (`±40 RPM = 0°`), and tach warning (`6500 / 7000 RPM`).
    - Fixed radiator fan trigger from `80°C` to **`94°C` on / `90°C` off** (matches the stock 88°C thermostat).
    - Fixed EGO min coolant temp (stock map had `158°C` → now **`65°C`**) and pre-configured safe **EGO** (`26–86 kPa`, `±10%`, off before boost/5th-injector activation) and **DFCO** (`1800 RPM`) settings—left **Off / No correction** until TPS and wideband are calibrated.
 

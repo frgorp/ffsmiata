@@ -310,11 +310,11 @@ def render_curves_svg(constants):
         24, 676, 486, 282,
         "IAT Spark Retard (Pre-Blower GM IAT)",
         "Pre-Blower Intake Air Temp (°C)  [Relocate post-blower -> 50–90°C]", "Timing Pulled (°)",
-        (15, 75), (-9.5, 1.5),
+        (20, 70), (-9.5, 1.5),
         [
             {"x": iat_bins, "y": iat_ret_neg, "color": "#ef4444", "label": "IAT Retard (°)", "label_below": True},
         ],
-        [20, 30, 40, 50, 60, 70],
+        [25, 35, 45, 55, 65],
         [-8, -6, -4, -2, 0],
     )
 
@@ -498,6 +498,126 @@ def render_single_3d_svg(
     return "\n".join(out) + "\n"
 
 
+def render_estimated_dyno_svg():
+    """Render a clearly labeled AI-guesstimate WHP & WTQ comparison chart."""
+    width, height = 980, 600
+    font = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    sans = "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
+
+    rpms = [2000, 2500, 3000, 3500, 4000, 4500, 5000, 5252, 5500, 6000, 6500, 6800, 7000]
+
+    # Estimated Wheel Torque (ft-lb); WHP computed strictly as WTQ * RPM / 5252 so curves cross at 5252 RPM!
+    # 1. Stock NA 1.6L reference (~97 whp @ 6500)
+    wtq_na =       [ 72,  76,  79,  81,  83,  84,  85,  85,  84,  82,  78,  74,  70]
+    # 2. Stock 1990 ECU + FFS Piggybacks (flapper AFM restriction, aggressive ~22-25 deg top timing, ~174 whp)
+    wtq_stock_ffs =[128, 138, 143, 146, 147, 148, 147, 146, 145, 142, 139, 134, 129]
+    # 3. This SpeedyEFI Basemap (AFM deleted + FF380cc + DW200 + eCool, ultra-safe 14 deg @ 9 psi, ~172 whp)
+    wtq_base =     [134, 142, 146, 148, 149, 149, 148, 147, 146, 143, 138, 134, 130]
+    # 4. SpeedyEFI Dialed-In on Dyno / Det Cans (~18-19 deg @ 9 psi, same hardware, ~189 whp)
+    wtq_tuned =    [140, 149, 154, 157, 159, 160, 159, 158, 157, 154, 151, 146, 141]
+
+    def to_whp(wtq_list):
+        return [round(t * r / 5252.0, 1) for t, r in zip(wtq_list, rpms)]
+
+    whp_na = to_whp(wtq_na)
+    whp_stock_ffs = to_whp(wtq_stock_ffs)
+    whp_base = to_whp(wtq_base)
+    whp_tuned = to_whp(wtq_tuned)
+
+    ml, mr, mt, mb = 74, 42, 118, 66
+    gx, gy = ml, mt
+    gw, gh = width - ml - mr, height - mt - mb
+    xmin, xmax = 1800, 7200
+    ymin, ymax = 20, 210
+
+    def sx(r):
+        return gx + (r - xmin) / (xmax - xmin) * gw
+
+    def sy(v):
+        return gy + gh - (v - ymin) / (ymax - ymin) * gh
+
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
+        f'  <rect x="0" y="0" width="{width}" height="{height}" rx="12" fill="#0f141d" stroke="#263143" stroke-width="1.5"/>',
+        f'  <text x="28" y="34" fill="#f1f5f9" font-family="{sans}" font-size="18" font-weight="700">Estimated WHP &amp; Torque Comparison (1.6L NA6 FFS MP62 @ ~9 psi, 91 Octane)</text>',
+        f'  <rect x="28" y="46" width="{width - 56}" height="28" rx="6" fill="#3b1d1d" stroke="#ef4444" stroke-width="1"/>',
+        f'  <text x="42" y="64" fill="#fecaca" font-family="{sans}" font-size="12" font-weight="700">DISCLAIMER: JUST SOME RANDO AI GUESS — Back-of-the-envelope estimate only, NOT real dyno data!</text>',
+        f'  <text x="28" y="96" fill="#94a3b8" font-family="{sans}" font-size="11.5">Solid lines = Estimated WHP  |  Dotted lines = Estimated Wheel Torque (ft-lb)  |  Curves cross at 5252 RPM</text>',
+        f'  <rect x="{gx}" y="{gy}" width="{gw}" height="{gh}" rx="4" fill="#151c28" stroke="#334155" stroke-width="1"/>',
+    ]
+
+    # Gridlines
+    for yt in [40, 60, 80, 100, 120, 140, 160, 180, 200]:
+        yy = sy(yt)
+        out.append(f'  <line x1="{gx}" y1="{yy:.1f}" x2="{gx + gw}" y2="{yy:.1f}" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>')
+        out.append(f'  <text x="{gx - 10}" y="{yy + 4:.1f}" text-anchor="end" fill="#94a3b8" font-family="{font}" font-size="11">{yt}</text>')
+
+    for xt in [2000, 2500, 3000, 3500, 4000, 4500, 5000, 5500, 6000, 6500, 7000]:
+        xx = sx(xt)
+        out.append(f'  <line x1="{xx:.1f}" y1="{gy}" x2="{xx:.1f}" y2="{gy + gh}" stroke="#243044" stroke-width="1" stroke-dasharray="3,3"/>')
+        out.append(f'  <text x="{xx:.1f}" y="{gy + gh + 20}" text-anchor="middle" fill="#94a3b8" font-family="{font}" font-size="11">{xt}</text>')
+
+    # 5252 RPM crossing line
+    x5252 = sx(5252)
+    out.append(f'  <line x1="{x5252:.1f}" y1="{gy}" x2="{x5252:.1f}" y2="{gy + gh}" stroke="#475569" stroke-width="1" stroke-dasharray="5,5"/>')
+    out.append(f'  <text x="{x5252 + 4:.1f}" y="{gy + gh - 8}" fill="#64748b" font-family="{font}" font-size="9.5">5252 RPM</text>')
+
+    # Axis titles
+    out.append(f'  <text x="{gx + gw / 2:.1f}" y="{height - 16}" text-anchor="middle" fill="#cbd5e1" font-family="{sans}" font-size="12.5" font-weight="600">Engine Speed (RPM)</text>')
+    yc = gy + gh / 2
+    out.append(f'  <text x="22" y="{yc:.1f}" text-anchor="middle" transform="rotate(-90 22 {yc:.1f})" fill="#cbd5e1" font-family="{sans}" font-size="12.5" font-weight="600">Estimated WHP / Wheel Torque (ft-lb)</text>')
+
+    def draw_curve(vals, color, sw=2.6, dash=None, opacity=1.0):
+        pts = " ".join(f"{sx(r):.1f},{sy(v):.1f}" for r, v in zip(rpms, vals))
+        da = f' stroke-dasharray="{dash}"' if dash else ""
+        out.append(f'  <polyline fill="none" stroke="{color}" stroke-width="{sw}" stroke-opacity="{opacity}"{da} points="{pts}"/>')
+
+    # Reference Stock NA 1.6L
+    draw_curve(whp_na, "#64748b", 1.8, None, 0.75)
+    draw_curve(wtq_na, "#64748b", 1.4, "3,4", 0.55)
+
+    # Torque curves (dotted)
+    draw_curve(wtq_stock_ffs, "#f97316", 1.9, "4,4", 0.8)
+    draw_curve(wtq_base, "#38bdf8", 1.9, "4,4", 0.85)
+    draw_curve(wtq_tuned, "#22c55e", 1.9, "4,4", 0.8)
+
+    # WHP curves (solid)
+    draw_curve(whp_stock_ffs, "#f97316", 2.8, None, 0.95)
+    draw_curve(whp_base, "#38bdf8", 3.2, None, 1.0)
+    draw_curve(whp_tuned, "#22c55e", 2.8, "9,4", 0.95)
+
+    # Peak WHP callouts at 6500-6800 RPM
+    for label, vals, color, dy in [
+        (f"~{max(whp_tuned):.0f} whp (tuned ~18–19°)", whp_tuned, "#22c55e", -10),
+        (f"~{max(whp_stock_ffs):.0f} whp (stock ECU + FFS)", whp_stock_ffs, "#f97316", -10),
+        (f"~{max(whp_base):.0f} whp (this 14° basemap)", whp_base, "#38bdf8", 15),
+        (f"~{max(whp_na):.0f} whp (stock NA 1.6)", whp_na, "#94a3b8", -8),
+    ]:
+        pk = max(vals)
+        idx = vals.index(pk)
+        px_pt, py_pt = sx(rpms[idx]), sy(pk)
+        out.append(f'  <circle cx="{px_pt:.1f}" cy="{py_pt:.1f}" r="4.2" fill="{color}" stroke="#0f141d" stroke-width="1.2"/>')
+        out.append(f'  <text x="{px_pt - 8:.1f}" y="{py_pt + dy:.1f}" text-anchor="end" fill="{color}" font-family="{font}" font-size="10.5" font-weight="700">{label}</text>')
+
+    # Legend box (top-left inside plot)
+    lx, ly = gx + 16, gy + 14
+    out.append(f'  <rect x="{lx}" y="{ly}" width="430" height="96" rx="6" fill="#0f141d" fill-opacity="0.90" stroke="#334155" stroke-width="1"/>')
+    legend_items = [
+        ("#38bdf8", None,   "This SpeedyEFI Basemap (14° @ 9 psi, AFM del, FF380+DW200+eCool)"),
+        ("#f97316", None,   "Stock 1990 ECU + FFS Cards (flapper AFM, ~22–25° timing, risky)"),
+        ("#22c55e", "8,4",  "SpeedyEFI Dyno-Tuned (~18–19° @ 9 psi, same hardware)"),
+        ("#64748b", None,   "Stock N/A 1.6L Miata Reference (~97 whp)"),
+    ]
+    for i, (col, dash, txt) in enumerate(legend_items):
+        yy = ly + 20 + i * 21
+        da = f' stroke-dasharray="{dash}"' if dash else ""
+        out.append(f'  <line x1="{lx + 12}" y1="{yy - 4}" x2="{lx + 36}" y2="{yy - 4}" stroke="{col}" stroke-width="2.8"{da}/>')
+        out.append(f'  <text x="{lx + 44}" y="{yy}" fill="#e2e8f0" font-family="{sans}" font-size="11">{txt}</text>')
+
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
 def main():
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     c = parse_msq(MSQ_PATH)
@@ -583,7 +703,7 @@ def main():
 
     ign_3d = render_single_3d_svg(
         title="3D Ignition Advance Table (° BTDC — Boosted 91 Octane)",
-        subtitle="FFS Timing Card DISABLED  |  36° Cruise  |  ~16° @ 9 psi (162 kPa)  |  ~11° @ 14.5 psi (200 kPa)",
+        subtitle="FFS Timing Card DISABLED  |  36° Cruise  |  ~14° @ 9 psi (162 kPa)  |  ~10° @ 14.5 psi (200 kPa)",
         x_bins=get_1d(c, "rpmBins2"),
         y_bins=get_1d(c, "mapBins1"),
         grid=get_2d(c, "advTable1"),
@@ -612,6 +732,8 @@ def main():
         z_fmt="{:.1f}",
     )
     (DOCS_DIR / "afr_table_3d.svg").write_text(afr_3d, encoding="utf-8")
+
+    (DOCS_DIR / "estimated_dyno_comparison.svg").write_text(render_estimated_dyno_svg(), encoding="utf-8")
 
     print("Generated SVGs in", DOCS_DIR)
 
