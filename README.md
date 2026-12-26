@@ -16,7 +16,7 @@ A cleaned-up, drivable starter tune (`.msq`) for a **1990 Mazda Miata (NA6, 1.6L
 | **Fuel & Injectors** | 91 octane pump gas, stock ~212 cc/min B6ZE injectors (`Req_Fuel = 12.7 ms`, `injOpen = 1.1 ms`, batch fire 1+3 & 2+4) |
 | **Ignition** | Stock 1.6L coils & igniter (`Wasted Spark`, `Going Low`, `4.5 ms` crank / `3.3 ms` run dwell), stock 4G63 CAS |
 | **Sensors** | Variable TPS (VTPS), GM open-element IAT, stock Mazda CLT, internal MAP, wideband O2 (0–5V analog) |
-| **Idle Control** | IACV deleted (`iacAlgorithm = None`), mechanical warm idle (~900 RPM) + **Idle Advance** stall catch |
+| **Idle Control** | Stock 2-wire PWM IACV (`PWM Open loop`, `160 Hz`, thermowax coolant passage blocked) + **Idle Advance** stall catch |
 
 ---
 
@@ -32,14 +32,15 @@ The official `speeduino/Tunes` NA6 starter map is only rough enough to get the e
 
 1. **Clean 16×16 Axes, Smooth VE & AFR Tables (`incorporateAFR = Yes`):**
    - Replaced duplicate RPM bins (`6600/6600`), lean overrun holes (`14%`), and WOT spikes (`155%`) with monotonic `600–7400 RPM` × `20–102 kPa` axes and a smooth NA 1.6L VE curve biased slightly rich/safe (~3–5%).
-   - Target AFR: **14.2** at idle (smoother without an IACV), **14.7–15.0** at light cruise, ramping smoothly to **12.6–12.8** at WOT.
+   - Target AFR: **14.2** at idle (smooth, stable idle), **14.7–15.0** at light cruise, ramping smoothly to **12.6–12.8** at WOT.
 2. **Conservative 91-Octane Ignition Map (`advTable1`):**
    - Fixed overly aggressive low-RPM WOT advance (`22°` @ 1000–2000 RPM) and flat `28°` top end. Now **12°** base idle, **31–36°** light cruise, and **10–17°** low-RPM WOT rising to **25–26°** peak above 4000 RPM, plus hot-IAT spark retard (`1–5°` above 50°C).
 3. **Fixed TPS Acceleration Enrichment:**
    - The stock map had `taeRates = 97–113%` in `PW Adder` mode (effectively doubling fuel on tip-in). Corrected to **`6–30%`** across `50–700 %/s` (`taeThresh = 45 %/s`, `aeTime = 160 ms`) for crisp VTPS response.
-4. **IACV-Deleted Idle Stability:**
-   - Disabled `iacAlgorithm` (`None`) and `CTPSEnabled` (`Off`, for VTPS).
-   - Enabled **Idle Advance (`Added`, TPS mode)** around a **900 RPM** warm target (`CLIdleDelta = Target - RPM`: adds up to **+6°** on a 200 RPM dip to prevent stalling, pulls **-3°** on a 200 RPM flare).
+4. **Stock 2-Wire PWM IACV (Thermowax Coolant Passage Blocked) + VTPS:**
+   - Configured **`iacAlgorithm = PWM Open loop`** at **`160 Hz`** (`1` channel, `Normal` polarity, `Run valve before cranking = Yes`) with a full cold-to-warm duty curve (`68%` at `-20°C` → `48%` at `20°C` → `30%` warm at `85°C+`) and cranking duty (`75% → 42%`, `4.0 s` taper) to replace the blocked-off thermowax fast-idle valve without PID hunting.
+   - Pre-configured safe closed-loop limits (`22%–75%` duty, avoiding the NA6 valve's bottom dead/inversion zone) and gentle PID gains (`P=1.5, I=0.25, D=0`) if you later switch to `PWM Closed+Open loop`.
+   - Set `CTPSEnabled = Off` (for VTPS) and enabled **Idle Advance (`Added`, TPS mode)** tracking the CLT idle target curve (`1450 RPM` cold → `900 RPM` warm; `CLIdleDelta = Target - RPM`: adds up to **+6°** on a 200 RPM dip, pulls **-3°** on a 200 RPM flare).
    - Added **Cold Advance** (`+2° to +4°` below 60°C CLT) and smoothed cranking/ASE/WUE curves.
 5. **Coils, Redline, Cooling Fan, DFCO & EGO:**
    - Lowered dwell from `6.0 / 4.0 ms` to **`4.5 ms` crank / `3.3 ms` run** to protect stock 1.6L coils/igniter.
@@ -59,8 +60,9 @@ The official `speeduino/Tunes` NA6 starter map is only rough enough to get the e
    - `Tools → Calibrate AFR Table` to match your wideband controller.
 4. **Verify base ignition timing with a timing light:**
    - Lock timing to **10° fixed**, start the engine, adjust **Trigger Angle** until the crank pulley aligns at 10° BTDC, then switch back to **Use Table**.
-5. **Set warm mechanical idle:**
-   - At operating temp (>80°C CLT), adjust the throttle body idle air bypass screw to **~900 RPM** to match the Idle Advance target.
+5. **Dial in warm idle baseline:**
+   - At operating temp (>80°C CLT), with the IACV sitting at its `30%` warm open-loop duty, adjust the throttle body idle air bypass screw so warm idle settles at **~900 RPM** (matching the Idle Advance target). If cold idle is slightly high or low with the thermowax blocked off, nudge the cold `iacOLPWMVal` points up/down by a few percent.
+   - Once VE and warm open-loop idle are dialed in, you can optionally switch `iacAlgorithm` to **`PWM Closed+Open loop`** (limits and gentle PID gains are already pre-filled).
 6. **Enable DFCO & EGO after calibration:**
    - Once VTPS is calibrated: set **DFCO → On**.
    - Once wideband is wired and verified against TunerStudio: set **EGO Control → Simple** (or `PID`) and use VE Analyze Live / datalogs to fine-tune the VE table.

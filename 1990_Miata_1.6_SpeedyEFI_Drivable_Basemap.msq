@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='ISO-8859-1'?>
 <msq xmlns="http://www.msefi.com/:msq">
-    <bibliography author="TunerStudio MS Dev(Beta) 3.2.05.01 - EFI Analytics, Inc." tuneComment="1990 Miata 1.6L NA6 SpeedyEFI drivable starter basemap (202501): Stock 212cc injectors, 91 oct, CAI, VTPS, GM IAT, stock coils, IACV deleted. Calibrate TPS/IAT/CLT/WBO2 and verify 10 deg base timing with timing light before driving." writeDate="Sat Dec 26 20:14:13 UTC 2026" />
+    <bibliography author="TunerStudio MS Dev(Beta) 3.2.05.01 - EFI Analytics, Inc." tuneComment="1990 Miata 1.6L NA6 SpeedyEFI drivable starter basemap (202501): Stock 212cc injectors, 91 oct, CAI, VTPS, GM IAT, stock coils, stock 2-wire PWM IACV (coolant/thermowax blocked). Calibrate TPS/IAT/CLT/WBO2 and verify 10 deg base timing with timing light before driving." writeDate="Sat Dec 26 20:26:30 UTC 2026" />
     <versionInfo fileFormat="5.0" firmwareInfo="Speeduino+2025.01.1" nPages="15" signature="speeduino 202501" />
     <page>
         <pcVariable name="tsCanId">"CAN ID 0"</pcVariable>
@@ -530,8 +530,8 @@
         <constant digits="0" name="idleUpAdder" units="% / Steps">20.0</constant>
         <constant digits="0" name="aeTaperMin" units="RPM">1200.0</constant>
         <constant digits="0" name="aeTaperMax" units="RPM">4500.0</constant>
-        <constant digits="0" name="iacCLminValue" units="% / Steps">30.0</constant>
-        <constant digits="0" name="iacCLmaxValue" units="% / Steps">80.0</constant>
+        <constant digits="0" name="iacCLminValue" units="% / Steps">22.0</constant>
+        <constant digits="0" name="iacCLmaxValue" units="% / Steps">75.0</constant>
         <constant digits="0" name="boostMinDuty" units="%">12.0</constant>
         <constant digits="0" name="baroMin" units="kpa">10.0</constant>
         <constant digits="0" name="baroMax" units="kpa">121.0</constant>
@@ -579,7 +579,7 @@
         <constant name="idleAdvEnabled">"Added"</constant>
         <constant name="idleAdvAlgorithm">"TPS"</constant>
         <constant name="idleAdvDelay">"2.0"</constant>
-        <constant digits="0" name="idleAdvRPM" units="rpm">1500.0</constant>
+        <constant digits="0" name="idleAdvRPM" units="rpm">1700.0</constant>
         <constant digits="1" name="idleAdvTPS" units="%">2.0</constant>
         <constant cols="1" digits="0" name="injAngRPM" rows="4" units="RPM">
          500.0 
@@ -587,7 +587,7 @@
          4500.0 
          6500.0 
       </constant>
-        <constant digits="1" name="idleTaperTime" units="S">5.0</constant>
+        <constant digits="1" name="idleTaperTime" units="S">4.0</constant>
         <constant digits="1" name="dfcoDelay" units="S">1.0</constant>
         <constant digits="0" name="dfcoMinCLT" units="C">60.0</constant>
         <constant name="vssMode">"Off"</constant>
@@ -605,8 +605,8 @@
         <constant name="idleUpOutputPin">"Board Default"</constant>
         <constant digits="0" name="tachoSweepMaxRPM" units="RPM">0.0</constant>
         <constant digits="1" name="primingDelay" units="S">1.0</constant>
-        <constant digits="1" name="iacTPSlimit" units="%">127.0</constant>
-        <constant digits="0" name="iacRPMlimitHysteresis" units="RPM">2550.0</constant>
+        <constant digits="1" name="iacTPSlimit" units="%">2.0</constant>
+        <constant digits="0" name="iacRPMlimitHysteresis" units="RPM">400.0</constant>
         <constant digits="0" name="rtc_trim" units="ppm">0.0</constant>
         <constant digits="0" name="idleAdvVss" units="km/h">0.0</constant>
         <constant digits="0" name="mapSwitchPoint" units="RPM">2000.0</constant>
@@ -1053,15 +1053,15 @@
         <constant digits="0" name="lnchRetard" units="deg">-15.0</constant>
         <constant digits="0" name="lnchHardLim" units="rpm">4000.0</constant>
         <constant digits="0" name="lnchFuelAdd" units="%">15.0</constant>
-        <constant digits="2" name="idleKP" units="%">2.0</constant>
-        <constant digits="2" name="idleKI" units="%">0.0</constant>
+        <constant digits="2" name="idleKP" units="%">1.5</constant>
+        <constant digits="2" name="idleKI" units="%">0.25</constant>
         <constant digits="3" name="idleKD" units="%">0.0</constant>
         <constant digits="0" name="boostLimit" units="kPa">200.0</constant>
         <constant digits="0" name="boostKP" units="%">35.0</constant>
         <constant digits="0" name="boostKI" units="%">38.0</constant>
         <constant digits="0" name="boostKD" units="%">1.0</constant>
         <constant name="lnchPullRes">"Pullup"</constant>
-        <constant name="iacPWMrun">"No"</constant>
+        <constant name="iacPWMrun">"Yes"</constant>
         <constant name="fuelTrimEnabled">"No"</constant>
         <constant name="flatSEnable">"No"</constant>
         <constant name="baroPin">"A12"</constant>
@@ -1069,13 +1069,13 @@
         <constant digits="0" name="flatSRetard" units="deg">30.0</constant>
         <constant digits="0" name="flatSArm" units="rpm">2500.0</constant>
         <constant cols="1" digits="0" name="iacCLValues" rows="10" units="RPM">
-         1050.0 
-         1050.0 
-         1000.0 
-         980.0 
+         1450.0 
+         1350.0 
+         1250.0 
+         1180.0 
+         1100.0 
+         1020.0 
          950.0 
-         930.0 
-         900.0 
          900.0 
          900.0 
          900.0 
@@ -1093,28 +1093,28 @@
          0.0 
       </constant>
         <constant cols="1" digits="0" name="iacOLPWMVal" rows="10" units="Duty %">
-         0.0 
-         0.0 
-         0.0 
-         0.0 
-         0.0 
-         0.0 
-         0.0 
+         68.0 
+         60.0 
+         54.0 
+         48.0 
+         43.0 
          38.0 
-         39.0 
-         39.0 
+         34.0 
+         31.0 
+         30.0 
+         30.0 
       </constant>
         <constant cols="1" digits="0" name="iacBins" rows="10" units="C">
-         -40.0 
-         -10.0 
-         15.0 
-         25.0 
-         34.0 
-         48.0 
-         62.0 
-         81.0 
-         87.0 
-         103.0 
+         -20.0 
+         0.0 
+         10.0 
+         20.0 
+         30.0 
+         45.0 
+         60.0 
+         75.0 
+         85.0 
+         100.0 
       </constant>
         <constant cols="1" digits="0" name="iacCrankSteps" rows="4" units="Steps">
          0.0 
@@ -1123,18 +1123,18 @@
          0.0 
       </constant>
         <constant cols="1" digits="0" name="iacCrankDuty" rows="4" units="Duty %">
-         40.0 
-         0.0 
-         0.0 
-         0.0 
+         75.0 
+         62.0 
+         50.0 
+         42.0 
       </constant>
         <constant cols="1" digits="0" name="iacCrankBins" rows="4" units="C">
-         -40.0 
-         0.0 
-         20.0 
+         -20.0 
+         10.0 
          40.0 
+         80.0 
       </constant>
-        <constant name="iacAlgorithm">"None"</constant>
+        <constant name="iacAlgorithm">"PWM Open loop"</constant>
         <constant name="iacStepTime">"1"</constant>
         <constant name="iacChannels">"1"</constant>
         <constant name="iacPWMdir">"Normal"</constant>
