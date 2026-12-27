@@ -1,6 +1,6 @@
 # 1990 Mazda Miata (NA6 1.6L) — SpeedyEFI Drivable Basemap
 
-A cleaned-up, drivable starter tune (`.msq`) for a **1990 Mazda Miata (NA6, 1.6L B6ZE)** running an older-style **SpeedyEFI NA6 Plug-and-Play (Speeduino)** ECU on **`speeduino 202501` (`202501.7`)** firmware.
+A cleaned-up, drivable starter tune (`.msq`) for a **1990 Mazda Miata (NA6, 1.6L B6ZE)** running an older-style **SpeedyEFI NA6 Plug-and-Play (Speeduino)** ECU on patched firmware branch **[`frgorp/speeduino@202501.7-ffsmiata-fixes`](https://github.com/frgorp/speeduino/tree/202501.7-ffsmiata-fixes)** (`speeduino 202501` signature).
 
 > **AI Usage Notice:** The tune modifications, `speeduino.ini` validation, and documentation in this repository were generated with AI assistance (Google Antigravity / Gemini), starting from the official [`speeduino/Tunes` `Mazda/NA6 PNP base tune.msq`](https://github.com/speeduino/Tunes) and verified against the official Speeduino `202501.7` `speeduino.ini`. This is a **starting basemap**, not a final dyno-verified tune—you must verify sensor calibrations, sync base timing with a timing light, and monitor a wideband O2 sensor before putting the engine under heavy load.
 
@@ -29,6 +29,8 @@ A cleaned-up, drivable starter tune (`.msq`) for a **1990 Mazda Miata (NA6, 1.6L
 
 - [`1990_Miata_1.6_SpeedyEFI_Drivable_Basemap.msq`](./1990_Miata_1.6_SpeedyEFI_Drivable_Basemap.msq) — Ready-to-load TunerStudio tune file (`speeduino 202501` signature).
 - [`scripts/render_previews.py`](./scripts/render_previews.py) — Script to regenerate the SVG table previews below directly from the `.msq` file.
+- [`AGENT.md`](./AGENT.md) — Full vehicle/tuning context and Speeduino `202501` guardrails for future sessions.
+- **Recommended Firmware Fork:** [`frgorp/speeduino@202501.7-ffsmiata-fixes`](https://github.com/frgorp/speeduino/tree/202501.7-ffsmiata-fixes) — Official `202501.7` + 4 backported drivability fixes (`#1582`, `#1528`, `#1783`, `a3ef10e`).
 
 ---
 
@@ -89,7 +91,10 @@ The official `speeduino/Tunes` NA6 starter map is only rough enough to get the e
 ## Pre-Drive Setup Checklist (TunerStudio)
 
 1. **Back up your current tune first** (`File → Save Tune As`) and confirm `Settings → Engine Constants → Board Layout` matches **`NA6 MX5 PNP`**.
-2. **Update ECU firmware to `202501.7`** via SpeedyLoader before loading this `.msq`.
+2. **Build & flash the patched firmware branch [`frgorp/speeduino@202501.7-ffsmiata-fixes`](https://github.com/frgorp/speeduino/tree/202501.7-ffsmiata-fixes)** before loading this `.msq`:
+   - **PlatformIO:** `pio run -e megaatmega2560 -t upload`
+   - **Arduino IDE:** Open `speeduino/speeduino.ino`, select **Arduino Mega or Mega 2560**, and upload.
+   - *(It keeps the exact `speeduino 202501` signature and EEPROM layout—compatible with stock `202501.7` TunerStudio INI.)*
 3. **Calibrate sensors:**
    - `Tools → Calibrate TPS` (closed throttle and WOT).
    - `Tools → Calibrate Temperature Tables`: **IAT → GM**, **CLT → Mazda/Miata**.
