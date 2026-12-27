@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='ISO-8859-1'?>
 <msq xmlns="http://www.msefi.com/:msq">
-    <bibliography author="TunerStudio MS Dev(Beta) 3.2.05.01 - EFI Analytics, Inc." tuneComment="1990 Miata 1.6L NA6 FFS TVS900 Supercharged SpeedyEFI basemap (202501, post-audit): Flow Force 380cc EV14 (Req_Fuel=7.1ms, injOpen=1.1ms) + DW200 + FFS eCool 5th-injector card (FFS timing card DISABLED), ultra-safe 20-200 kPa boosted spark (13-14 deg @ 9-10 psi) + pre-blower IAT retard (25-65C), 194 kPa overboost cut (Spark+Fuel), 3.8ms dwell, fixed ASE taper &amp; airDen kink." writeDate="Sat Dec 26 21:53:07 UTC 2026" />
+    <bibliography author="TunerStudio MS Dev(Beta) 3.2.05.01 - EFI Analytics, Inc." tuneComment="1990 Miata 1.6L NA6 FFS TVS900 Supercharged SpeedyEFI basemap (202501, post-audit): Flow Force 380cc EV14 (Req_Fuel=7.1ms, injOpen=1.1ms) + DW200 + FFS eCool 5th-injector card (FFS timing card DISABLED), ultra-safe 20-200 kPa boosted spark (13-14 deg @ 9-10 psi) + pre-blower IAT retard (25-65C), 194 kPa overboost cut (Spark+Fuel), 3.8ms dwell, fixed ASE taper &amp; airDen kink." writeDate="Sun Dec 27 06:43:34 UTC 2026" />
     <versionInfo fileFormat="5.0" firmwareInfo="Speeduino+2025.01.1" nPages="15" signature="speeduino 202501" />
     <page>
         <pcVariable name="tsCanId">"CAN ID 0"</pcVariable>
@@ -491,10 +491,10 @@
         <constant name="indInjAng">"Disabled"</constant>
         <constant digits="1" name="injOpen" units="ms">1.1</constant>
         <constant cols="1" digits="0" name="injAng" rows="4" units="deg">
-         355.0 
-         355.0 
-         355.0 
-         355.0 
+         270.0 
+         270.0 
+         270.0 
+         270.0 
       </constant>
         <constant name="mapSample">"Cycle Average"</constant>
         <constant name="twoStroke">"Four-stroke"</constant>

@@ -15,7 +15,7 @@ A cleaned-up, drivable starter tune (`.msq`) for a **1990 Mazda Miata (NA6, 1.6L
 | :--- | :--- |
 | **Engine & Induction** | 1.6L B6ZE + **Fast Forward Superchargers (FFS) TVS900** coldside supercharger + aftermarket tubular header + cold air intake (AFM deleted) |
 | **ECU / Board Layout** | Older SpeedyEFI 90–93 NA6 PnP (`pinLayout = NA6 MX5 PNP`, not Fishdog/UA4C) |
-| **Firmware Signature** | `speeduino 202501` (flash `202501.7` via SpeedyLoader) |
+| **Firmware Signature** | `speeduino 202501` — recommended: build/flash patched branch [`frgorp/speeduino@202501.7-ffsmiata-fixes`](https://github.com/frgorp/speeduino/tree/202501.7-ffsmiata-fixes) (backports 4 drivability fixes onto `202501.7`: `#1582` atomic overdwell, `#1528` 71.6-min `micros()` rollover in overdwell & AE, `#1783` pending fuel wraparound, and `a3ef10e` DFCO-during-ASE guard) |
 | **Fuel System** | 91 octane pump gas; **Flow Force 380cc EV14** primary injectors (`Req_Fuel = 7.1 ms`, `injOpen = 1.1 ms` @ 13.2V + EV14 voltage compensation, batch fire 1+3 & 2+4) + **DeatschWerks DW200 (255 LPH)** in-tank pump + **FFS eCool 5th-injector fuel card kept active** for boost charge cooling (can be dialed light since the 380cc primaries handle the bulk of fueling evenly per cylinder) |
 | **Ignition & Timing** | Stock 1.6L coils & igniter (`Wasted Spark`, `Going Low`, `4.5 ms` crank / `3.8 ms` run dwell [`~3.5 ms` @ 14.2V], `8.0 ms` max limit), stock 4G63 CAS; **FFS timing retard card disabled / removed** (SpeedyEFI controls 100% of spark timing) |
 | **Wideband O2 & Monitoring** | **14Point7 Spartan 3** wired to SpeedyEFI (0–5V linear: `0V = 10.0 AFR / 0.68 λ`, `5V = 20.0 AFR / 1.36 λ`, TunerStudio `14Point7` preset) + separate dash AFR gauge for live monitoring |
